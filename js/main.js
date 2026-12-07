@@ -1,0 +1,120 @@
+import { initWebGLHero } from "./webgl-hero.js";
+import { initArchitectureLab } from "./architecture.js";
+import { initMotion } from "./motion.js";
+
+document.documentElement.classList.remove("no-js");
+
+function runPreloader() {
+  const preloader = document.getElementById("preloader");
+  const bar = document.getElementById("preloader-bar");
+  const counter = document.getElementById("preloader-counter");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const finish = () => {
+    document.body.classList.add("is-ready");
+    if (preloader) preloader.classList.add("is-done");
+    document.querySelectorAll(".hero .reveal-fade").forEach((el) => el.classList.add("is-visible"));
+  };
+
+  if (!preloader || prefersReduced) {
+    finish();
+    return;
+  }
+
+  let progress = 0;
+  const start = performance.now();
+  const duration = 620;
+
+  function step(now) {
+    const elapsed = now - start;
+    progress = Math.min(100, Math.round((elapsed / duration) * 100));
+    if (bar) bar.style.width = `${progress}%`;
+    if (counter) counter.textContent = `${String(progress).padStart(3, "0")}%`;
+
+    if (progress < 100) {
+      requestAnimationFrame(step);
+    } else {
+      setTimeout(finish, 90);
+    }
+  }
+
+  requestAnimationFrame(step);
+}
+
+function initMobileMenu() {
+  const toggle = document.getElementById("menu-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+  if (!toggle || !drawer) return;
+
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    drawer.setAttribute("aria-hidden", String(!open));
+    drawer.classList.toggle("is-open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = drawer.classList.contains("is-open");
+    setOpen(!isOpen);
+  });
+
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+}
+
+function initLiveClock() {
+  const clockEl = document.getElementById("live-clock");
+  if (!clockEl) return;
+
+  const update = () => {
+    const now = new Date();
+    const ist = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(now);
+    const est = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(now);
+    clockEl.textContent = `IST ${ist} · US EST ${est}`;
+  };
+
+  update();
+  setInterval(update, 30000);
+}
+
+function createToast() {
+  const toastEl = document.getElementById("toast");
+  let timer = null;
+  return (msg) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(timer);
+    timer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
+  };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const showToast = createToast();
+  const fpsEl = document.getElementById("hud-fps");
+  const coordsEl = document.getElementById("hud-coords");
+
+  runPreloader();
+  initMobileMenu();
+  initLiveClock();
+  initArchitectureLab();
+  initMotion({ showToast });
+
+  initWebGLHero({
+    onTelemetry: ({ fps, x, y }) => {
+      if (fpsEl) fpsEl.textContent = `${fps} FPS`;
+      if (coordsEl) coordsEl.textContent = `X ${x.toFixed(2)} · Y ${y.toFixed(2)}`;
+    },
+  });
+});
