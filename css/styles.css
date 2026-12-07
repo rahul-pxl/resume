@@ -832,6 +832,60 @@ body.is-ready .title-line:nth-child(4) .title-reveal { transition-delay: 0.21s; 
   font-size: 1.02rem;
 }
 
+/* ==================== HOW I HELP TEAMS ==================== */
+.capabilities {
+  padding-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .capabilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .capabilities-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.capability-card {
+  min-width: 0;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.capability-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.capability-card h3 {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.22;
+}
+
+.capability-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
 /* ==================== HUBSPOT ARCHITECTURE LAB ==================== */
 .arch-lab {
   display: grid;

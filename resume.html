@@ -166,7 +166,7 @@
     /* ==================== HIGHLIGHTS STRIP ==================== */
     .highlights-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border: 1px solid var(--line);
       border-radius: 8px;
       margin-bottom: 22px;
@@ -392,14 +392,14 @@
         justify-content: flex-start;
       }
       .highlights-strip {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
       }
-      .highlight-cell:nth-child(2) {
+      .highlight-cell {
         border-right: 0;
-      }
-      .highlight-cell:nth-child(1),
-      .highlight-cell:nth-child(2) {
         border-bottom: 1px solid var(--line);
+      }
+      .highlight-cell:last-child {
+        border-bottom: 0;
       }
       .skill-row,
       .job-head,
@@ -486,10 +486,6 @@
       <div class="highlight-cell">
         <span class="highlight-cell__val">5 Years</span>
         <span class="highlight-cell__lbl">Spiralyze (US Remote)</span>
-      </div>
-      <div class="highlight-cell">
-        <span class="highlight-cell__val">50%–200%</span>
-        <span class="highlight-cell__lbl">Supported Conversion Lifts</span>
       </div>
       <div class="highlight-cell">
         <span class="highlight-cell__val">Core Focus</span>
