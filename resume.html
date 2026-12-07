@@ -416,14 +416,15 @@
     }
 
     /* ==================== PRINT / PDF ==================== */
-    .print-head-spacer,
-    .print-foot-spacer {
-      display: none;
-    }
-
     @page {
       size: letter;
-      margin: 0 1cm;
+      margin: 1.5cm 1cm;
+      @top-left { content: none; }
+      @top-center { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-center { content: none; }
+      @bottom-right { content: none; }
     }
 
     @media print {
@@ -437,35 +438,17 @@
       .toolbar {
         display: none;
       }
-      .print-frame {
-        display: table;
-        width: 100%;
-        border-collapse: collapse;
-      }
-      .print-head-spacer {
-        display: table-header-group;
-        height: 1cm;
-      }
-      .print-head-spacer::after,
-      .print-foot-spacer::after {
-        content: "";
-        display: block;
-        height: 1cm;
-      }
-      .print-body {
-        display: table-row-group;
-      }
-      .print-foot-spacer {
-        display: table-footer-group;
-        height: 1cm;
-      }
       .sheet {
         width: 100%;
         margin: 0;
-        padding: 10px 0 0;
+        padding: 8px 0 0;
         box-shadow: none;
         border-radius: 0;
         border-top: 3px solid var(--accent);
+      }
+      .page-break-before {
+        break-before: page;
+        page-break-before: always;
       }
       .resume-header {
         padding-bottom: 12px;
@@ -514,12 +497,12 @@
 <body>
   <div class="toolbar">
     <a href="index.html" class="btn-back">← Back to rahuld.me</a>
-    <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn-back" onclick="window.print()">Print</button>
+      <a href="Rahul-Dahake-Resume.pdf" download="Rahul-Dahake-Resume.pdf" class="btn-print">Download PDF</a>
+    </div>
   </div>
 
-  <div class="print-frame">
-    <div class="print-head-spacer" aria-hidden="true"></div>
-    <div class="print-body">
   <main class="sheet">
     <!-- HEADER -->
     <header class="resume-header">
@@ -642,7 +625,7 @@
           </ul>
         </article>
 
-        <article class="job">
+        <article class="job page-break-before">
           <div class="job-head">
             <div class="job-role">
               Senior Web Developer <span class="job-company">— MRR Soft Inc. (Nagpur, India)</span>
@@ -728,8 +711,5 @@
       </div>
     </section>
   </main>
-    </div>
-    <div class="print-foot-spacer" aria-hidden="true"></div>
-  </div>
 </body>
 </html>
