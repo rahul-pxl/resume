@@ -1,6 +1,6 @@
-import { initWebGLHero } from "./webgl-hero.js";
-import { initArchitectureLab } from "./architecture.js";
-import { initMotion } from "./motion.js";
+import { initWebGLHero } from "./webgl-hero.js?v=20261207";
+import { initArchitectureLab } from "./architecture.js?v=20261207";
+import { initMotion } from "./motion.js?v=20261207";
 
 document.documentElement.classList.remove("no-js");
 
@@ -100,6 +100,13 @@ function createToast() {
   };
 }
 
+function initCurrentYear() {
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+}
+
 function initThemeToggle(showToast) {
   const btn = document.getElementById("theme-toggle");
   const meta = document.getElementById("theme-color-meta");
@@ -135,6 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const coordsEl = document.getElementById("hud-coords");
 
   runPreloader();
+  initCurrentYear();
   initThemeToggle(showToast);
   initMobileMenu();
   initLiveClock();
