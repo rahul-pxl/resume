@@ -16,9 +16,16 @@ export function initWebGLHero({ onTelemetry } = {}) {
     targetY: 0.5,
     velocity: 0,
     scroll: 0,
+    light: document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0,
+    targetLight: document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0,
     width: window.innerWidth,
     height: window.innerHeight,
   };
+
+  const themeObserver = new MutationObserver(() => {
+    state.targetLight = document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0;
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   window.addEventListener(
     "pointermove",
@@ -69,6 +76,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
     uniform float u_time;
     uniform float u_vel;
     uniform float u_scroll;
+    uniform float u_light;
 
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -113,27 +121,36 @@ export function initWebGLHero({ onTelemetry } = {}) {
       float contour = abs(fract(field * 7.5 - t * 0.6) - 0.5);
       float line = smoothstep(0.065, 0.0, contour) * 0.36;
 
-      // Obsidian base + HubSpot Coral & Variant Mint energy ribbons
-      vec3 base = vec3(0.024, 0.027, 0.041);
+      // Dark Obsidian vs Light Editorial Paper palettes
+      vec3 darkBase = vec3(0.024, 0.027, 0.041);
+      vec3 lightBase = vec3(0.965, 0.969, 0.980);
       vec3 coral = vec3(1.0, 0.36, 0.21);
       vec3 mint = vec3(0.18, 0.90, 0.65);
+      vec3 lightTeal = vec3(0.05, 0.62, 0.48);
 
       float coralMask = smoothstep(0.38, 0.85, field) * 0.28 + pointerPull * 0.34;
       float mintMask = smoothstep(0.50, 0.92, q.x) * 0.22;
 
-      vec3 col = base;
-      col += coral * coralMask;
-      col += mint * mintMask;
-      col += mix(coral, mint, q.y) * line * (0.75 + pointerPull * 1.5);
+      vec3 darkCol = darkBase;
+      darkCol += coral * coralMask;
+      darkCol += mint * mintMask;
+      darkCol += mix(coral, mint, q.y) * line * (0.75 + pointerPull * 1.5);
+
+      vec3 lightCol = lightBase;
+      lightCol = mix(lightCol, vec3(1.0, 0.90, 0.86), coralMask * 0.65);
+      lightCol = mix(lightCol, vec3(0.86, 0.97, 0.93), mintMask * 0.65);
+      lightCol = mix(lightCol, mix(coral, lightTeal, q.y), line * (0.28 + pointerPull * 0.45));
+
+      vec3 col = mix(darkCol, lightCol, u_light);
 
       // Subtle ambient engineering grid
       vec2 gridUv = fract(v_uv * vec2(22.0, 14.0));
-      float grid = (smoothstep(0.02, 0.0, gridUv.x) + smoothstep(0.02, 0.0, gridUv.y)) * 0.035;
-      col += vec3(0.65, 0.72, 0.85) * grid;
+      float grid = (smoothstep(0.02, 0.0, gridUv.x) + smoothstep(0.02, 0.0, gridUv.y));
+      col += mix(vec3(0.65, 0.72, 0.85) * 0.035, vec3(-0.08, -0.09, -0.10) * 0.45, u_light) * grid;
 
       // Edge vignette
       float vig = smoothstep(1.25, 0.25, length(v_uv - 0.5));
-      col *= mix(0.55, 1.0, vig);
+      col *= mix(mix(0.55, 1.0, vig), mix(0.95, 1.0, vig), u_light);
 
       gl_FragColor = vec4(col, 1.0);
     }
@@ -181,6 +198,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
   const uTime = gl.getUniformLocation(program, "u_time");
   const uVel = gl.getUniformLocation(program, "u_vel");
   const uScroll = gl.getUniformLocation(program, "u_scroll");
+  const uLight = gl.getUniformLocation(program, "u_light");
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -201,6 +219,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
   function render(now) {
     state.mouseX += (state.targetX - state.mouseX) * 0.08;
     state.mouseY += (state.targetY - state.mouseY) * 0.08;
+    state.light += (state.targetLight - state.light) * 0.12;
     state.velocity *= 0.92;
 
     const elapsed = (now - startTime) * 0.001;
@@ -209,6 +228,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
     gl.uniform1f(uTime, prefersReduced ? 1.2 : elapsed);
     gl.uniform1f(uVel, state.velocity);
     gl.uniform1f(uScroll, state.scroll);
+    gl.uniform1f(uLight, state.light);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
     frameCount += 1;
@@ -242,15 +262,16 @@ function initFallback2D(canvas, state, prefersReduced, onTelemetry) {
 
   function draw() {
     const { width, height } = canvas;
-    ctx.fillStyle = "#06070a";
+    const isLight = state.targetLight > 0.5;
+    ctx.fillStyle = isLight ? "#f6f7fa" : "#06070a";
     ctx.fillRect(0, 0, width, height);
 
     const gx = state.targetX * width;
     const gy = (1 - state.targetY) * height;
     const grad = ctx.createRadialGradient(gx, gy, 20, gx, gy, Math.max(width, height) * 0.55);
-    grad.addColorStop(0, "rgba(255, 92, 53, 0.16)");
-    grad.addColorStop(0.5, "rgba(46, 230, 166, 0.06)");
-    grad.addColorStop(1, "rgba(6, 7, 10, 0)");
+    grad.addColorStop(0, isLight ? "rgba(224, 72, 36, 0.11)" : "rgba(255, 92, 53, 0.16)");
+    grad.addColorStop(0.5, isLight ? "rgba(5, 150, 105, 0.06)" : "rgba(46, 230, 166, 0.06)");
+    grad.addColorStop(1, isLight ? "rgba(246, 247, 250, 0)" : "rgba(6, 7, 10, 0)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 

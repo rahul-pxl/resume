@@ -8,7 +8,24 @@
     name="description"
     content="Portfolio of Rahul Dahake — Senior Frontend &amp; Full-Stack Web Developer with 10+ years of experience building high-craft JS/TS applications, flicker-free A/B experimentation across web stacks, HubSpot CMS &amp; Marketo rollouts, and Laravel/Node.js systems."
   />
-  <meta name="theme-color" content="#06070a" />
+  <meta name="theme-color" content="#06070a" id="theme-color-meta" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rahuld-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+          if (t === "light") {
+            document.getElementById("theme-color-meta").setAttribute("content", "#f6f7fa");
+          }
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -127,6 +144,23 @@
           <span class="availability-pill__pulse" aria-hidden="true"></span>
           <span>Remote · Open</span>
         </span>
+        <button
+          type="button"
+          class="theme-toggle magnetic"
+          id="theme-toggle"
+          aria-label="Switch between light and dark mode"
+          aria-pressed="false"
+          data-cursor="THEME"
+          title="Toggle Light / Dark Mode"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
         <a
           href="resume.html"
           target="_blank"
@@ -157,11 +191,12 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__links">
-      <a href="#systems" class="mobile-drawer__link">01. Engineering Systems</a>
-      <a href="#work" class="mobile-drawer__link">02. Selected Work</a>
-      <a href="#timeline" class="mobile-drawer__link">03. Career Timeline</a>
-      <a href="#stack" class="mobile-drawer__link">04. Technical Stack</a>
-      <a href="#contact" class="mobile-drawer__link">05. Contact</a>
+      <a href="#capabilities" class="mobile-drawer__link">01. How I Help Teams</a>
+      <a href="#systems" class="mobile-drawer__link">02. Engineering Lab</a>
+      <a href="#work" class="mobile-drawer__link">03. Selected Work</a>
+      <a href="#timeline" class="mobile-drawer__link">04. Career Timeline</a>
+      <a href="#stack" class="mobile-drawer__link">05. Technical Stack</a>
+      <a href="#contact" class="mobile-drawer__link">06. Contact</a>
       <a href="resume.html" target="_blank" rel="noopener" class="mobile-drawer__link mobile-drawer__link--accent">
         View / Print Resume →
       </a>
@@ -440,8 +475,18 @@
             </button>
           </div>
 
+          <!-- Tablet/Mobile View Toggle (Hidden on Desktop >= 1201px) -->
+          <div class="arch-view-switch" role="group" aria-label="Switch lab view">
+            <button type="button" class="arch-view-btn is-active" data-lab-view="preview">
+              Impact Preview
+            </button>
+            <button type="button" class="arch-view-btn" data-lab-view="code">
+              Code &amp; Blueprint
+            </button>
+          </div>
+
           <!-- Interactive Split Inspector -->
-          <div class="arch-stage" id="arch-panel" role="tabpanel">
+          <div class="arch-stage" id="arch-panel" role="tabpanel" data-active-view="preview">
             <!-- Left: Blueprint & Code -->
             <div class="arch-code-pane">
               <div class="pane-topbar">

@@ -225,6 +225,8 @@ export function mountExperiment(id: string, applyVariant: () => void): void {
 export function initArchitectureLab() {
   const tabs = document.querySelectorAll(".arch-tab");
   const modeBtns = document.querySelectorAll(".mode-switch__btn");
+  const viewBtns = document.querySelectorAll(".arch-view-btn");
+  const stagePanel = document.getElementById("arch-panel");
 
   const fileEl = document.getElementById("arch-file-name");
   const badgeEl = document.getElementById("arch-runtime-badge");
@@ -300,6 +302,14 @@ export function initArchitectureLab() {
       activeMode = btn.dataset.mode;
       modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+    });
+  });
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const view = btn.dataset.labView;
+      viewBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (stagePanel) stagePanel.setAttribute("data-active-view", view);
     });
   });
 

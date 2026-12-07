@@ -269,7 +269,6 @@
     .job {
       padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
-      break-inside: avoid;
     }
     .job:last-child {
       padding-bottom: 0;
@@ -282,6 +281,8 @@
       gap: 4px 16px;
       align-items: baseline;
       margin-bottom: 6px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     .job-role {
@@ -318,6 +319,8 @@
       font-size: 13px;
       color: var(--ink);
       line-height: 1.5;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .job-bullets li::before {
@@ -413,37 +416,97 @@
     }
 
     /* ==================== PRINT / PDF ==================== */
+    .print-head-spacer,
+    .print-foot-spacer {
+      display: none;
+    }
+
     @page {
       size: letter;
-      margin: 0.45in 0.5in;
+      margin: 0 1cm;
     }
 
     @media print {
       body {
         background: var(--paper);
-        font-size: 12.5px;
+        font-size: 12px;
+        line-height: 1.44;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       .toolbar {
         display: none;
       }
+      .print-frame {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .print-head-spacer {
+        display: table-header-group;
+        height: 1cm;
+      }
+      .print-head-spacer::after,
+      .print-foot-spacer::after {
+        content: "";
+        display: block;
+        height: 1cm;
+      }
+      .print-body {
+        display: table-row-group;
+      }
+      .print-foot-spacer {
+        display: table-footer-group;
+        height: 1cm;
+      }
       .sheet {
         width: 100%;
         margin: 0;
-        padding: 14px 0 0;
+        padding: 10px 0 0;
         box-shadow: none;
         border-radius: 0;
         border-top: 3px solid var(--accent);
+      }
+      .resume-header {
+        padding-bottom: 12px;
+        margin-bottom: 14px;
       }
       .resume-header__contact a {
         border-bottom: 0;
       }
       .highlights-strip {
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+      }
+      .highlight-cell {
+        padding: 8px 12px;
       }
       section {
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+      }
+      h2 {
+        margin-bottom: 8px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .skill-row {
+        padding: 6px 0;
+      }
+      .jobs-list {
+        gap: 12px;
+      }
+      .job {
+        padding-bottom: 10px;
+      }
+      .job-bullets {
+        gap: 4px;
+      }
+      .job-bullets li {
+        font-size: 12px;
+        line-height: 1.44;
+      }
+      .edu-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
     }
   </style>
@@ -454,6 +517,9 @@
     <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
   </div>
 
+  <div class="print-frame">
+    <div class="print-head-spacer" aria-hidden="true"></div>
+    <div class="print-body">
   <main class="sheet">
     <!-- HEADER -->
     <header class="resume-header">
@@ -662,5 +728,8 @@
       </div>
     </section>
   </main>
+    </div>
+    <div class="print-foot-spacer" aria-hidden="true"></div>
+  </div>
 </body>
 </html>

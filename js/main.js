@@ -100,12 +100,42 @@ function createToast() {
   };
 }
 
+function initThemeToggle(showToast) {
+  const btn = document.getElementById("theme-toggle");
+  const meta = document.getElementById("theme-color-meta");
+  if (!btn) return;
+
+  const applyTheme = (theme, announce = false) => {
+    const isLight = theme === "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    btn.setAttribute("aria-pressed", String(isLight));
+    if (meta) meta.setAttribute("content", isLight ? "#f6f7fa" : "#06070a");
+    try {
+      localStorage.setItem("rahuld-theme", theme);
+    } catch {
+      // ignore storage errors
+    }
+    if (announce && showToast) {
+      showToast(isLight ? "Light mode enabled" : "Dark mode enabled");
+    }
+  };
+
+  const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  applyTheme(current, false);
+
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next, true);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const showToast = createToast();
   const fpsEl = document.getElementById("hud-fps");
   const coordsEl = document.getElementById("hud-coords");
 
   runPreloader();
+  initThemeToggle(showToast);
   initMobileMenu();
   initLiveClock();
   initArchitectureLab();
