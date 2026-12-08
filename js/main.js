@@ -1,6 +1,6 @@
-import { initWebGLHero } from "./webgl-hero.js?v=20261207";
-import { initArchitectureLab } from "./architecture.js?v=20261207";
-import { initMotion } from "./motion.js?v=20261207";
+import { initWebGLHero } from "./webgl-hero.js?v=20261208c";
+import { initArchitectureLab } from "./architecture.js?v=20261208c";
+import { initMotion } from "./motion.js?v=20261208c";
 
 document.documentElement.classList.remove("no-js");
 

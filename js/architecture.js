@@ -3,9 +3,51 @@
  * Frontend/SPA Architecture · Flicker-Free CRO · CMS & MarTech · AI & Full-Stack APIs
  */
 
+const SVG_DEFS = `<defs>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--text-dim)" />
+  </marker>
+  <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent)" />
+  </marker>
+  <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--mint)" />
+  </marker>
+</defs>`;
+
+function svgBox(x, y, w, h, tag, title, sub, tone = "neutral") {
+  const stroke =
+    tone === "accent"
+      ? "var(--accent)"
+      : tone === "mint"
+        ? "var(--mint)"
+        : "var(--border-strong)";
+  const fill =
+    tone === "accent"
+      ? "var(--accent-soft)"
+      : tone === "mint"
+        ? "var(--mint-soft)"
+        : "var(--surface-pill)";
+  const tagColor =
+    tone === "accent"
+      ? "var(--accent)"
+      : tone === "mint"
+        ? "var(--mint)"
+        : "var(--text-dim)";
+
+  return `
+    <g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="1.2" />
+      <text x="${x + 12}" y="${y + 20}" fill="${tagColor}" font-family="var(--font-mono)" font-size="9" font-weight="600" letter-spacing="0.8">${tag}</text>
+      <text x="${x + 12}" y="${y + 39}" fill="var(--text)" font-family="var(--font-display)" font-size="13" font-weight="700">${title}</text>
+      <text x="${x + 12}" y="${y + 56}" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="10.5">${sub}</text>
+    </g>
+  `;
+}
+
 const STAGES = {
   frontend: {
-    file: "src/core/viewport-observer.ts",
+    file: "BLUEPRINT // FRONTEND & SPA FLOW",
     badge: "TypeScript + Web Perf",
     title: "Resilient Frontend Systems, SPAs & Motion Engineering",
     desc: "Over 10 years of web engineering, I've built interactive SPAs, custom UI architectures, and high-frame-rate web experiences in modular TypeScript, JavaScript (ES6+), Angular, and CSS3/SCSS—prioritizing zero layout shift and Core Web Vitals.",
@@ -14,25 +56,22 @@ const STAGES = {
       "60fps animations via GPU-composited transforms, IntersectionObserver &amp; WebGL/Canvas",
       "Cross-browser compatibility and pixel-accurate responsive grids down to 320px",
     ],
-    code: `// Composable Viewport & State Controller (TypeScript)
-export function createRevealObserver(
-  selector: string,
-  onEnter: (el: HTMLElement) => void
-): IntersectionObserver {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        onEnter(entry.target as HTMLElement);
-        observer.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.14, rootMargin: "0px 0px -36px 0px" }
-  );
-
-  document.querySelectorAll<HTMLElement>(selector).forEach((el) => observer.observe(el));
-  return observer;
-}`,
+    visual: `<svg class="arch-diagram-svg" viewBox="0 0 540 230" role="img" aria-label="Frontend and SPA architecture flow diagram">
+      ${SVG_DEFS}
+      <text x="12" y="18" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="1">DESIGN → MODULAR ARCHITECTURE → VERIFIED WEB PERFORMANCE</text>
+      ${svgBox(12, 34, 152, 70, "01 · INPUT", "Figma / XD Specs", "Responsive 320px–4K", "neutral")}
+      ${svgBox(12, 126, 152, 70, "02 · CORE STACK", "TypeScript / Angular", "ES6+ · SCSS · State", "neutral")}
+      <line x1="164" y1="69" x2="196" y2="104" stroke="var(--text-dim)" stroke-width="1.4" marker-end="url(#arrow-muted)" />
+      <line x1="164" y1="161" x2="196" y2="124" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-accent)" />
+      ${svgBox(200, 68, 154, 92, "03 · RUNTIME ENGINE", "Scoped DOM & CSS", "60fps GPU Transforms", "accent")}
+      <line x1="277" y1="160" x2="277" y2="188" stroke="var(--text-dim)" stroke-width="1.2" stroke-dasharray="3 3" />
+      <rect x="178" y="188" width="200" height="28" rx="7" fill="var(--surface-subtle)" stroke="var(--border)" />
+      <text x="277" y="206" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">IntersectionObserver · 0 Reflow</text>
+      <line x1="354" y1="96" x2="386" y2="69" stroke="var(--mint)" stroke-width="1.5" marker-end="url(#arrow-mint)" />
+      <line x1="354" y1="132" x2="386" y2="161" stroke="var(--mint)" stroke-width="1.5" marker-end="url(#arrow-mint)" />
+      ${svgBox(390, 34, 138, 70, "04 · VITALS", "0 CLS · Fast TTI", "Lighthouse Tuned", "mint")}
+      ${svgBox(390, 126, 138, 70, "05 · DEVICE QA", "Cross-Browser UI", "DevTools Verified", "mint")}
+    </svg>`,
     preview: {
       control: {
         badge: "BEFORE · MONOLITHIC UI SCRIPTS",
@@ -66,7 +105,7 @@ export function createRevealObserver(
   },
 
   cro: {
-    file: "src/experiments/spa-flicker-guard.ts",
+    file: "BLUEPRINT // ANTI-FLICKER CRO ENGINE",
     badge: "VWO · Kameleoon · Intellimize",
     title: "Flicker-Free A/B & Multivariate Testing Across Any Stack",
     desc: "At Spiralyze, I engineered hundreds of production A/B and multivariate experiments across React/Next.js SPAs, Webflow, WordPress, Shopify, and HubSpot—using VWO, Kameleoon, Intellimize, and Varify.io to support 50%–200% client lifts.",
@@ -75,22 +114,20 @@ export function createRevealObserver(
       "SPA route-change hooks (<code>pushState</code> / <code>popstate</code>) with idempotent guards",
       "Anti-flicker CSS pre-hiding &amp; zero CLS layout preservation across all viewports",
     ],
-    code: `// Idempotent Cross-Stack Experiment Runner (TypeScript)
-export function mountExperiment(id: string, applyVariant: () => void): void {
-  const RUN_ATTR = \`data-exp-\${id}\`;
-
-  const tryMount = () => {
-    const target = document.querySelector<HTMLElement>("[data-hero-root]");
-    if (!target || target.hasAttribute(RUN_ATTR)) return;
-    target.setAttribute(RUN_ATTR, "active");
-    applyVariant();
-  };
-
-  const observer = new MutationObserver(tryMount);
-  observer.observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener("popstate", tryMount);
-  tryMount();
-}`,
+    visual: `<svg class="arch-diagram-svg" viewBox="0 0 540 230" role="img" aria-label="Anti-flicker A/B experimentation split architecture">
+      ${SVG_DEFS}
+      <text x="12" y="18" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="1">ANTI-FLICKER GUARD → TRAFFIC SPLIT → VERIFIED CONVERSION LIFT</text>
+      ${svgBox(12, 74, 138, 82, "STEP 01 · GATE", "Pre-Hide Lock", "5–10 ms · Zero FOOC", "accent")}
+      <line x1="150" y1="100" x2="188" y2="70" stroke="var(--text-dim)" stroke-width="1.4" marker-end="url(#arrow-muted)" />
+      <line x1="150" y1="128" x2="188" y2="158" stroke="var(--mint)" stroke-width="1.7" marker-end="url(#arrow-mint)" />
+      ${svgBox(192, 34, 160, 68, "CONTROL (50%)", "Original Page", "Baseline Funnel", "neutral")}
+      ${svgBox(192, 126, 160, 68, "VARIANT B (50%)", "Scoped CRO Build", "VWO · Kameleoon · Varify", "mint")}
+      <line x1="352" y1="68" x2="388" y2="96" stroke="var(--text-dim)" stroke-width="1.3" marker-end="url(#arrow-muted)" />
+      <line x1="352" y1="160" x2="388" y2="132" stroke="var(--mint)" stroke-width="1.7" marker-end="url(#arrow-mint)" />
+      ${svgBox(392, 74, 136, 82, "OUTCOME", "+50%–200% Lift", "GA4 / GTM Verified", "mint")}
+      <rect x="192" y="202" width="160" height="22" rx="6" fill="var(--surface-subtle)" stroke="var(--border)" />
+      <text x="272" y="216" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">SPA Observer + Route Sync</text>
+    </svg>`,
     preview: {
       control: {
         badge: "BEFORE · NAIVE SETTIMEOUT SCRIPT",
@@ -124,24 +161,42 @@ export function mountExperiment(id: string, applyVariant: () => void): void {
   },
 
   martech: {
-    file: "cms-rollouts/hubspot-marketo-wp.module",
-    badge: "HubSpot · Marketo · WP · Shopify",
-    title: "Production CMS Rollouts: HubSpot, Marketo, WordPress & SPAs",
-    desc: "Once a design or experiment wins, I hardcode it permanently into clients' production stacks—building custom HubSpot CMS modules (HubL, HubDB, HubSpot CLI), modular Marketo landing pages, WordPress themes, and Shopify storefronts.",
+    file: "BLUEPRINT // MULTI-CMS ROLLOUTS",
+    badge: "HubSpot · Marketo · Instapage · WP",
+    title: "Production CMS Rollouts: HubSpot, Marketo, Instapage & SPAs",
+    desc: "Once a design or experiment wins, I hardcode it permanently into clients' production stacks—building custom HubSpot CMS modules (HubL, HubDB, HubSpot CLI), modular Marketo & Instapage landing pages, WordPress themes, and Shopify storefronts.",
     bullets: [
       "HubSpot CMS custom modules (<code>fields.json</code> + HubL), <code>HubDB</code> tables &amp; CLI",
-      "Responsive, modular Marketo templates (<code>mktoText</code>, <code>mktoImg</code>, <code>mktoForm</code>)",
+      "Responsive, modular Marketo (<code>mktoText</code>, <code>mktoImg</code>, <code>mktoForm</code>) &amp; Instapage landing pages",
       "Custom WordPress PHP templates, Shopify themes, and React/Angular SPA parity",
     ],
-    code: `{# Production HubL Module (HubSpot) / Modular CMS Pattern #}
-{% set proof_rows = hubdb_table_rows(module.hubdb_table_id, "orderBy=priority") %}
-<section class="winner-banner" data-module-id="{{ name }}">
-  <div class="winner-banner__copy">
-    <h1>{{ module.headline }}</h1>
-    <ul>{% for item in module.bullets %}<li>{{ item.text }}</li>{% endfor %}</ul>
-  </div>
-  {% form "lead" form_to_use="{{ module.form.form_id }}", response_type="inline" %}
-</section>`,
+    visual: `<svg class="arch-diagram-svg" viewBox="0 0 540 230" role="img" aria-label="Production CMS rollout pipeline across HubSpot, Marketo, Instapage, and WordPress">
+      ${SVG_DEFS}
+      <text x="12" y="18" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="1">WINNING TEST → NATIVE CMS IMPLEMENTATION → EDITOR CONTROL</text>
+      ${svgBox(12, 74, 134, 82, "VALIDATED", "CRO Winner", "Hardcoded in Prod", "accent")}
+      <line x1="146" y1="98" x2="184" y2="54" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+      <line x1="146" y1="115" x2="184" y2="115" stroke="var(--text-dim)" stroke-width="1.4" marker-end="url(#arrow-muted)" />
+      <line x1="146" y1="132" x2="184" y2="176" stroke="var(--text-dim)" stroke-width="1.4" marker-end="url(#arrow-muted)" />
+      <g>
+        <rect x="188" y="32" width="176" height="46" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2" />
+        <text x="200" y="51" fill="var(--text)" font-family="var(--font-display)" font-size="12.5" font-weight="700">HubSpot CMS</text>
+        <text x="200" y="67" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">HubL · HubDB · Custom Modules</text>
+      </g>
+      <g>
+        <rect x="188" y="92" width="176" height="46" rx="9" fill="var(--surface-pill)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <text x="200" y="111" fill="var(--text)" font-family="var(--font-display)" font-size="12.5" font-weight="700">Marketo &amp; Instapage</text>
+        <text x="200" y="127" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">Responsive Modular Templates</text>
+      </g>
+      <g>
+        <rect x="188" y="152" width="176" height="46" rx="9" fill="var(--surface-pill)" stroke="var(--border-strong)" stroke-width="1.2" />
+        <text x="200" y="171" fill="var(--text)" font-family="var(--font-display)" font-size="12.5" font-weight="700">WordPress · Shopify · SPA</text>
+        <text x="200" y="187" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9.5">Native PHP / Liquid / JS</text>
+      </g>
+      <line x1="364" y1="55" x2="394" y2="96" stroke="var(--mint)" stroke-width="1.4" marker-end="url(#arrow-mint)" />
+      <line x1="364" y1="115" x2="394" y2="115" stroke="var(--mint)" stroke-width="1.4" marker-end="url(#arrow-mint)" />
+      <line x1="364" y1="175" x2="394" y2="134" stroke="var(--mint)" stroke-width="1.4" marker-end="url(#arrow-mint)" />
+      ${svgBox(398, 74, 130, 82, "PRODUCTION", "0ms Paint", "Full Editor Access", "mint")}
+    </svg>`,
     preview: {
       control: {
         badge: "BEFORE · TEMPORARY TESTING-TOOL OVERRIDE",
@@ -159,12 +214,12 @@ export function mountExperiment(id: string, applyVariant: () => void): void {
       },
       winner: {
         badge: "AFTER · NATIVE MULTI-CMS PRODUCTION ROLLOUT",
-        title: "Editor-Friendly Modules in HubSpot, Marketo, WP & SPAs",
-        desc: "Winning layouts live natively inside the client's CMS or SPA with full editorial controls, dynamic data, and zero script overhead.",
+        title: "Editor-Friendly Modules in HubSpot, Marketo, Instapage & WP",
+        desc: "Winning layouts live natively inside the client's CMS, landing page builder, or SPA with full editorial controls, dynamic data, and zero script overhead.",
         fields: [
           { k: "Delivery", v: "Native SSR / Theme Code" },
           { k: "Editor Access", v: "100% Native CMS Fields" },
-          { k: "Cross-Platform", v: "HubSpot · Marketo · WP · SPA" },
+          { k: "Cross-Platform", v: "HubSpot · Marketo · Instapage · WP" },
           { k: "Page Speed", v: "0ms Native Paint" },
         ],
         flicker: "0ms Native Render",
@@ -175,20 +230,28 @@ export function mountExperiment(id: string, applyVariant: () => void): void {
   },
 
   ai: {
-    file: "api/services/ai-workflow-and-rest.ts",
-    badge: "AI Skills + Node.js + Laravel",
+    file: "BLUEPRINT // AI WORKFLOWS & FULL-STACK",
+    badge: "Antigravity · Cursor · Claude · Copilot",
     title: "AI-Assisted Workflows & Full-Stack Backend Integrations",
-    desc: "Beyond frontend and MarTech, I bring a full-stack foundation in Node.js, PHP/Laravel, LoopBack.io, and REST APIs—plus custom AI agent skills modeled on 5 years of production patterns to accelerate engineering velocity.",
+    desc: "Beyond frontend and MarTech, I use Antigravity, Cursor, Claude, and GitHub Copilot with custom AI agent skills modeled on 5 years of production patterns—backed by Node.js, PHP/Laravel, LoopBack.io, and REST APIs.",
     bullets: [
-      "Custom AI agent skills that scaffold standardized, flicker-free UI &amp; test architecture",
+      "Custom AI agent skills &amp; workflows (Antigravity, Cursor, Claude, Copilot) for clean UI &amp; test scaffolding",
       "RESTful APIs, JSON integrations, auth flows &amp; database-backed apps (Laravel / Node.js)",
-      "Full lifecycle ownership from architecture and UI through VPS / cloud deployment",
+      "Full lifecycle ownership from architecture and cross-browser QA through VPS / cloud deployment",
     ],
-    code: `# AI Skill + Full-Stack Delivery Pipeline
-1. AI Skill Scaffolding -> Standardized CSS isolation, SPA observers & a11y checks
-2. Frontend Layer       -> Typed TypeScript / Angular / responsive UI components
-3. Backend & Data       -> Node.js / Laravel REST APIs, HubDB / SQL schemas
-4. Production Deploy    -> Git CI/CD, cross-browser QA & Core Web Vitals audit`,
+    visual: `<svg class="arch-diagram-svg" viewBox="0 0 540 230" role="img" aria-label="AI workflows and full-stack delivery pipeline diagram">
+      ${SVG_DEFS}
+      <text x="12" y="18" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="1">AI AGENT WORKFLOWS → QUALITY GATES → FULL-STACK RELEASE</text>
+      ${svgBox(12, 34, 152, 70, "AI TOOLING", "Custom Workflows", "Antigravity · Cursor", "accent")}
+      ${svgBox(12, 126, 152, 70, "AGENT SKILLS", "5-Yr Patterns", "Claude · Copilot", "accent")}
+      <line x1="164" y1="69" x2="196" y2="104" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+      <line x1="164" y1="161" x2="196" y2="124" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+      ${svgBox(200, 68, 154, 92, "QUALITY GATES", "Review &amp; QA", "DOM Isolation + A11y", "neutral")}
+      <line x1="354" y1="96" x2="386" y2="69" stroke="var(--mint)" stroke-width="1.5" marker-end="url(#arrow-mint)" />
+      <line x1="354" y1="132" x2="386" y2="161" stroke="var(--mint)" stroke-width="1.5" marker-end="url(#arrow-mint)" />
+      ${svgBox(390, 34, 138, 70, "FRONTEND &amp; CRO", "Pixel-Clean UI", "Fast Build Velocity", "mint")}
+      ${svgBox(390, 126, 138, 70, "BACKEND &amp; APIS", "Laravel / Node.js", "REST · JSON · VPS", "mint")}
+    </svg>`,
     preview: {
       control: {
         badge: "BEFORE · SILOED FRONTEND / MANUAL SETUP",
@@ -233,14 +296,14 @@ export function initArchitectureLab() {
   const titleEl = document.getElementById("arch-title");
   const descEl = document.getElementById("arch-desc");
   const bulletsEl = document.getElementById("arch-bullets");
-  const codeEl = document.getElementById("arch-code");
+  const visualEl = document.getElementById("arch-visual");
   const previewEl = document.getElementById("preview-canvas");
 
   const metricFlicker = document.getElementById("metric-flicker");
   const metricEditor = document.getElementById("metric-editor");
   const metricLift = document.getElementById("metric-lift");
 
-  if (!fileEl || !previewEl) return;
+  if (!fileEl || !previewEl || !visualEl) return;
 
   let activeStage = "frontend";
   let activeMode = "winner";
@@ -254,7 +317,7 @@ export function initArchitectureLab() {
     titleEl.textContent = stage.title;
     descEl.textContent = stage.desc;
     bulletsEl.innerHTML = stage.bullets.map((b) => `<li>${b}</li>`).join("");
-    codeEl.textContent = stage.code;
+    visualEl.innerHTML = stage.visual;
 
     const badgeClass =
       activeMode === "winner" ? "mock-ui__badge--winner" : "mock-ui__badge--control";

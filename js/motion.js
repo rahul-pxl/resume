@@ -25,31 +25,31 @@ const CASE_STUDIES = {
   },
   "ai-skills": {
     kicker: "SPIRALYZE · AI-ASSISTED WORKFLOW",
-    title: "AI-Assisted Engineering & Test Standardization",
+    title: "AI-Assisted Engineering & Custom Workflows",
     summary:
-      "Created reusable AI agent skills codified from 5 years of production frontend & experiment architecture to accelerate delivery and enforce consistent runtime performance.",
+      "Created custom workflows and reusable AI agent skills across Antigravity, Cursor, Claude, and GitHub Copilot—codified from 5 years of production frontend & experiment architecture to accelerate delivery and protect Core Web Vitals.",
     challenge:
       "High-velocity engineering teams repeatedly solve the same DOM polling, SPA route-watching, form-wrapping, and responsive layout patterns across dozens of client codebases.",
     execution: [
-      "Extracted battle-tested patterns (SPA observers, flicker guards, accessible modals, sticky CTAs) into reusable AI skills.",
-      "Standardized naming conventions, CSS isolation prefixes, and QA checklists across components.",
-      "Reduced boilerplate setup time while maintaining strict runtime performance and clean production handoffs.",
+      "Built reusable AI agent skills & rulesets in Antigravity, Cursor, Claude, and Copilot for SPA observers, flicker guards, accessible modals, and sticky CTAs.",
+      "Standardized naming conventions, CSS isolation prefixes, and cross-browser/device QA checklists across components.",
+      "Accelerated variant and UI scaffolding while maintaining hands-on code review, runtime performance, and clean production handoffs.",
     ],
-    tags: ["Prompt Engineering", "AI Agent Skills", "JavaScript", "Web Performance"],
+    tags: ["Antigravity", "Cursor", "Claude", "GitHub Copilot", "AI Agent Skills", "Web Perf"],
   },
   "cms-martech": {
     kicker: "CMS & MARTECH PRODUCTION ROLLOUTS",
-    title: "HubSpot CMS, Marketo, WordPress & SPA Rollouts",
+    title: "HubSpot CMS, Marketo, Instapage & SPA Rollouts",
     summary:
-      "Converted validated UI & conversion winners into permanent, editor-friendly production builds across HubSpot CMS (HubL, HubDB, HubSpot CLI), Marketo templates, WordPress themes, and client SPAs.",
+      "Converted validated UI & conversion winners into permanent, editor-friendly production builds across HubSpot CMS (HubL, HubDB, HubSpot CLI), Marketo & Instapage landing page templates, WordPress themes, and client SPAs.",
     challenge:
       "Leaving winning variations inside external testing tools adds script overhead, creates flicker risk, and prevents marketing teams from editing copy or launching new campaigns independently.",
     execution: [
       "Built native HubSpot custom modules (fields.json + HubL), dynamic HubDB tables, and custom-styled forms via HubSpot CLI.",
-      "Authored responsive, modular Marketo landing pages with mktoText, mktoImg, and mktoForm regions.",
+      "Authored responsive, modular Marketo landing pages (mktoText, mktoImg, mktoForm) and conversion-focused Instapage templates.",
       "Delivered matching production implementations in WordPress PHP themes and React/Angular single-page apps.",
     ],
-    tags: ["HubSpot CMS", "HubL / HubDB", "Marketo", "WordPress", "Single Page Apps"],
+    tags: ["HubSpot CMS", "HubL / HubDB", "Marketo", "Instapage", "WordPress", "Single Page Apps"],
   },
   "saas-fullstack": {
     kicker: "FULL-STACK PRODUCT & CLIENT DELIVERY",
