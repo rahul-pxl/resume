@@ -1287,6 +1287,19 @@ body.is-ready .title-line:nth-child(4) .title-reveal {
   flex-wrap: wrap;
 }
 
+.pane-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pane-topbar__right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .pane-dots {
   display: flex;
   gap: 6px;

@@ -57,7 +57,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261208d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261208e" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -897,11 +897,15 @@
             <!-- Left: Blueprint & Visual Diagram -->
             <div class="arch-code-pane">
               <div class="pane-topbar">
-                <div class="pane-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
+                <div class="pane-topbar__left">
+                  <div class="pane-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="mono-xs" id="arch-file-name"></span>
                 </div>
-                <span class="mono-xs" id="arch-file-name"></span>
-                <span class="badge-chip" id="arch-runtime-badge"></span>
+                <div class="pane-topbar__right">
+                  <span class="badge-chip" id="arch-runtime-badge"></span>
+                </div>
               </div>
 
               <div class="arch-summary" id="arch-summary">

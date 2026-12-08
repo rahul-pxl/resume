@@ -231,7 +231,7 @@ const STAGES = {
 
   ai: {
     file: "BLUEPRINT // AI WORKFLOWS & FULL-STACK",
-    badge: "Antigravity · Cursor · Claude · Copilot",
+    badge: "Antigravity · Cursor · Claude",
     title: "AI-Assisted Workflows & Full-Stack Backend Integrations",
     desc: "Beyond frontend and MarTech, I use Antigravity, Cursor, Claude, and GitHub Copilot with custom AI agent skills modeled on 5 years of production patterns—backed by Node.js, PHP/Laravel, LoopBack.io, and REST APIs.",
     bullets: [
