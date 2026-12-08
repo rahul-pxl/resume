@@ -97,6 +97,27 @@ export function initMotion({ showToast } = {}) {
   });
 }
 
+const motionFollowers = [];
+let motionLoopOn = false;
+
+function requestMotion() {
+  if (motionLoopOn) return;
+  motionLoopOn = true;
+  requestAnimationFrame(stepMotion);
+}
+
+function stepMotion() {
+  let moving = false;
+  for (const follow of motionFollowers) {
+    if (follow()) moving = true;
+  }
+  if (moving) {
+    requestAnimationFrame(stepMotion);
+  } else {
+    motionLoopOn = false;
+  }
+}
+
 function initCustomCursor() {
   const cursor = document.getElementById("cursor");
   const dot = document.getElementById("cursor-dot");
@@ -108,54 +129,108 @@ function initCustomCursor() {
 
   let mx = window.innerWidth / 2;
   let my = window.innerHeight / 2;
+  let dx = mx;
+  let dy = my;
   let rx = mx;
   let ry = my;
+  let labelTarget = null;
+  let placed = false;
 
   window.addEventListener(
     "pointermove",
     (e) => {
       mx = e.clientX;
       my = e.clientY;
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
 
       const target = e.target.closest("[data-cursor], a, button");
-      if (target) {
-        const text = target.getAttribute("data-cursor");
-        label.textContent = text || "";
-        cursor.classList.toggle("is-active", Boolean(text));
-      } else {
-        cursor.classList.remove("is-active");
-        label.textContent = "";
+      if (target !== labelTarget) {
+        labelTarget = target;
+        if (target) {
+          const text = target.getAttribute("data-cursor");
+          label.textContent = text || "";
+          cursor.classList.toggle("is-active", Boolean(text));
+        } else {
+          cursor.classList.remove("is-active");
+          label.textContent = "";
+        }
       }
+
+      cursor.classList.add("is-moving");
+      requestMotion();
     },
     { passive: true }
   );
 
-  function tick() {
+  motionFollowers.push(() => {
+    const dotLeft = Math.hypot(mx - dx, my - dy);
+    const ringLeft = Math.hypot(mx - rx, my - ry);
+    if (dotLeft <= 0.5 && ringLeft <= 0.5) {
+      if (!placed) return false;
+      dx = mx;
+      dy = my;
+      rx = mx;
+      ry = my;
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      ring.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
+      cursor.classList.remove("is-moving");
+      placed = false;
+      return false;
+    }
+
+    dx += (mx - dx) * 0.55;
+    dy += (my - dy) * 0.55;
     rx += (mx - rx) * 0.16;
     ry += (my - ry) * 0.16;
+    dot.style.transform = `translate3d(${dx}px, ${dy}px, 0) translate(-50%, -50%)`;
     ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+    placed = true;
+    return true;
+  });
 }
 
 function initMagneticElements() {
   document.querySelectorAll(".magnetic").forEach((el) => {
+    const pull = { tx: 0, ty: 0, x: 0, y: 0, settled: true };
+
     el.addEventListener("pointermove", (e) => {
       const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.24;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.24;
-      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      pull.tx = (e.clientX - rect.left - rect.width / 2) * 0.24;
+      pull.ty = (e.clientY - rect.top - rect.height / 2) * 0.24;
+      requestMotion();
     });
+
     el.addEventListener("pointerleave", () => {
-      el.style.transform = "";
+      pull.tx = 0;
+      pull.ty = 0;
+      requestMotion();
+    });
+
+    motionFollowers.push(() => {
+      const left = Math.hypot(pull.tx - pull.x, pull.ty - pull.y);
+      if (left <= 0.5) {
+        if (pull.settled) return false;
+        pull.x = pull.tx;
+        pull.y = pull.ty;
+        pull.settled = true;
+        el.style.transform =
+          pull.tx === 0 && pull.ty === 0 ? "" : `translate3d(${pull.x}px, ${pull.y}px, 0)`;
+        return false;
+      }
+
+      pull.settled = false;
+      pull.x += (pull.tx - pull.x) * 0.22;
+      pull.y += (pull.ty - pull.y) * 0.22;
+      el.style.transform = `translate3d(${pull.x}px, ${pull.y}px, 0)`;
+      return true;
     });
   });
 }
 
 function initSpotlightAndTilt(enableTilt) {
   document.querySelectorAll(".spotlight-card").forEach((card) => {
+    const canTilt = enableTilt && card.classList.contains("tilt-card");
+    const tilt = canTilt ? { tx: 0, ty: 0, x: 0, y: 0, lift: 0, liftTo: 0, settled: true } : null;
+
     card.addEventListener("pointermove", (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -163,17 +238,46 @@ function initSpotlightAndTilt(enableTilt) {
       card.style.setProperty("--mx", `${x}px`);
       card.style.setProperty("--my", `${y}px`);
 
-      if (enableTilt && card.classList.contains("tilt-card")) {
-        const rx = ((y / rect.height) - 0.5) * -5;
-        const ry = ((x / rect.width) - 0.5) * 5;
-        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
-      }
+      if (!tilt) return;
+      tilt.tx = (y / rect.height - 0.5) * -5;
+      tilt.ty = (x / rect.width - 0.5) * 5;
+      tilt.liftTo = -2;
+      card.classList.add("is-tilting");
+      requestMotion();
     });
 
     card.addEventListener("pointerleave", () => {
-      if (card.classList.contains("tilt-card")) {
-        card.style.transform = "";
+      if (!tilt) return;
+      tilt.tx = 0;
+      tilt.ty = 0;
+      tilt.liftTo = 0;
+      card.classList.remove("is-tilting");
+      requestMotion();
+    });
+
+    if (!tilt) return;
+
+    motionFollowers.push(() => {
+      const left = Math.hypot(tilt.tx - tilt.x, tilt.ty - tilt.y) + Math.abs(tilt.liftTo - tilt.lift);
+      if (left <= 0.05) {
+        if (tilt.settled) return false;
+        tilt.x = tilt.tx;
+        tilt.y = tilt.ty;
+        tilt.lift = tilt.liftTo;
+        tilt.settled = true;
+        card.style.transform =
+          tilt.tx === 0 && tilt.ty === 0
+            ? ""
+            : `perspective(900px) rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg) translateY(${tilt.lift.toFixed(2)}px)`;
+        return false;
       }
+
+      tilt.settled = false;
+      tilt.x += (tilt.tx - tilt.x) * 0.18;
+      tilt.y += (tilt.ty - tilt.y) * 0.18;
+      tilt.lift += (tilt.liftTo - tilt.lift) * 0.18;
+      card.style.transform = `perspective(900px) rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg) translateY(${tilt.lift.toFixed(2)}px)`;
+      return true;
     });
   });
 }
@@ -200,41 +304,60 @@ function initRevealObserver() {
   targets.forEach((el) => observer.observe(el));
 }
 
+function initNavSpy(navLinks) {
+  const sections = navLinks
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+    .filter((item) => item.section);
+
+  if (!sections.length || !("IntersectionObserver" in window)) return;
+
+  const visible = new Set();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+
+      let current = null;
+      sections.forEach(({ section }) => {
+        if (visible.has(section)) current = section;
+      });
+
+      const currentId = current ? `#${current.id}` : "";
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === currentId);
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+  );
+
+  sections.forEach(({ section }) => observer.observe(section));
+}
+
 function initScrollChoreography() {
   const header = document.getElementById("site-header");
   const progressBar = document.getElementById("scroll-progress-bar");
   const spineFill = document.getElementById("timeline-spine-fill");
   const timelineList = document.querySelector(".timeline__list");
   const navLinks = Array.from(document.querySelectorAll(".nav__link"));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+
+  initNavSpy(navLinks);
 
   function updateOnScroll() {
     const scrollY = window.scrollY;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+    const pct = Math.min(1, Math.max(0, scrollY / maxScroll));
 
-    if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
+    if (progressBar) progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
     if (header) header.classList.toggle("is-scrolled", scrollY > 36);
 
     if (spineFill && timelineList) {
       const rect = timelineList.getBoundingClientRect();
       const viewMid = window.innerHeight * 0.65;
       const progress = Math.min(1, Math.max(0, (viewMid - rect.top) / Math.max(1, rect.height)));
-      spineFill.style.height = `${(progress * 100).toFixed(1)}%`;
+      spineFill.style.transform = `scaleY(${progress.toFixed(4)})`;
     }
-
-    let currentId = "";
-    sections.forEach((sec) => {
-      const top = sec.getBoundingClientRect().top;
-      if (top <= window.innerHeight * 0.35) {
-        currentId = `#${sec.id}`;
-      }
-    });
-    navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === currentId);
-    });
   }
 
   let ticking = false;

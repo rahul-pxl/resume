@@ -20,10 +20,12 @@ export function initWebGLHero({ onTelemetry } = {}) {
     targetLight: document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0,
     width: window.innerWidth,
     height: window.innerHeight,
+    lastInput: performance.now(),
   };
 
   const themeObserver = new MutationObserver(() => {
     state.targetLight = document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0;
+    state.lastInput = performance.now();
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -37,6 +39,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
       state.velocity = Math.min(1.5, state.velocity + Math.hypot(dx, dy) * 3.5);
       state.targetX = nx;
       state.targetY = ny;
+      state.lastInput = performance.now();
     },
     { passive: true }
   );
@@ -46,6 +49,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
     () => {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       state.scroll = window.scrollY / maxScroll;
+      state.lastInput = performance.now();
     },
     { passive: true }
   );
@@ -204,8 +208,10 @@ export function initWebGLHero({ onTelemetry } = {}) {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     state.width = window.innerWidth;
     state.height = window.innerHeight;
-    canvas.width = Math.floor(state.width * dpr);
-    canvas.height = Math.floor(state.height * dpr);
+    const longest = Math.max(state.width, state.height, 1);
+    const cssScale = Math.min(1, 1600 / longest);
+    canvas.width = Math.max(1, Math.floor(state.width * cssScale * dpr));
+    canvas.height = Math.max(1, Math.floor(state.height * cssScale * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
@@ -215,8 +221,27 @@ export function initWebGLHero({ onTelemetry } = {}) {
   let startTime = performance.now();
   let lastFpsTime = startTime;
   let frameCount = 0;
+  let skipIdleFrame = false;
 
   function render(now) {
+    const idle = now - state.lastInput > 700;
+    if (idle) {
+      skipIdleFrame = !skipIdleFrame;
+      if (skipIdleFrame) {
+        frameCount += 1;
+        if (now - lastFpsTime >= 500) {
+          const fps = Math.round((frameCount * 1000) / (now - lastFpsTime));
+          if (onTelemetry) onTelemetry({ fps, x: state.mouseX, y: state.mouseY });
+          frameCount = 0;
+          lastFpsTime = now;
+        }
+        requestAnimationFrame(render);
+        return;
+      }
+    } else {
+      skipIdleFrame = false;
+    }
+
     state.mouseX += (state.targetX - state.mouseX) * 0.08;
     state.mouseY += (state.targetY - state.mouseY) * 0.08;
     state.light += (state.targetLight - state.light) * 0.12;
@@ -254,13 +279,28 @@ function initFallback2D(canvas, state, prefersReduced, onTelemetry) {
   if (!ctx) return;
 
   function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const longest = Math.max(window.innerWidth, window.innerHeight, 1);
+    const cssScale = Math.min(1, 1600 / longest);
+    canvas.width = Math.max(1, Math.floor(window.innerWidth * cssScale));
+    canvas.height = Math.max(1, Math.floor(window.innerHeight * cssScale));
   }
   resize();
   window.addEventListener("resize", resize, { passive: true });
 
-  function draw() {
+  let skipIdleFrame = false;
+
+  function draw(now) {
+    const idle = now - state.lastInput > 700;
+    if (!prefersReduced && idle) {
+      skipIdleFrame = !skipIdleFrame;
+      if (skipIdleFrame) {
+        requestAnimationFrame(draw);
+        return;
+      }
+    } else {
+      skipIdleFrame = false;
+    }
+
     const { width, height } = canvas;
     const isLight = state.targetLight > 0.5;
     ctx.fillStyle = isLight ? "#f6f7fa" : "#06070a";
