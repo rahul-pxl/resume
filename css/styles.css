@@ -159,7 +159,7 @@ pre {
 /* Typography helpers */
 .mono-xs {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -639,7 +639,7 @@ pre {
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.6rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   border: 1px solid var(--border);
