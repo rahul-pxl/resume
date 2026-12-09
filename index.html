@@ -21,6 +21,9 @@
         } else {
           document.documentElement.setAttribute("data-theme", "dark");
         }
+        if (localStorage.getItem("rahuld-wcag") === "true") {
+          document.documentElement.setAttribute("data-wcag", "true");
+        }
       } catch (e) {
         document.documentElement.setAttribute("data-theme", "dark");
       }
@@ -57,7 +60,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=20261208e" />
+  <link rel="stylesheet" href="css/styles.css?v=20261209b" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -163,6 +166,20 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
+        <button
+          type="button"
+          class="wcag-toggle magnetic"
+          id="wcag-toggle"
+          aria-label="Toggle WCAG 2.1 AA high-contrast &amp; accessibility mode"
+          aria-pressed="false"
+          data-cursor="WCAG"
+          title="Toggle WCAG Accessibility Mode"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="4.5" r="1.5" />
+            <path d="M5 8.5h14M12 8.5v5.5M9.5 20l2.5-6 2.5 6" />
+          </svg>
+        </button>
         <a
           href="resume.html"
           target="_blank"
@@ -191,7 +208,7 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
     <div class="mobile-drawer__links">
       <a href="#capabilities" class="mobile-drawer__link">01. How I Help Teams</a>
       <a href="#timeline" class="mobile-drawer__link">02. Career Experience</a>
@@ -324,22 +341,26 @@
     <section class="marquee-band" id="marquee" aria-label="Core capabilities ticker">
       <div class="marquee">
         <div class="marquee__track">
-          <span>TYPESCRIPT &amp; ES6+</span><span class="marquee__sep">✦</span>
-          <span>SINGLE PAGE APPS</span><span class="marquee__sep">✦</span>
-          <span>A/B EXPERIMENTATION &amp; CRO</span><span class="marquee__sep">✦</span>
-          <span>HUBSPOT CMS &amp; MARKETO</span><span class="marquee__sep">✦</span>
-          <span>NODE.JS &amp; LARAVEL</span><span class="marquee__sep">✦</span>
-          <span>WORDPRESS &amp; SHOPIFY</span><span class="marquee__sep">✦</span>
-          <span>WEB PERFORMANCE &amp; UI</span><span class="marquee__sep">✦</span>
-          <span>AI AGENT WORKFLOWS</span><span class="marquee__sep">✦</span>
-          <span>TYPESCRIPT &amp; ES6+</span><span class="marquee__sep">✦</span>
-          <span>SINGLE PAGE APPS</span><span class="marquee__sep">✦</span>
-          <span>A/B EXPERIMENTATION &amp; CRO</span><span class="marquee__sep">✦</span>
-          <span>HUBSPOT CMS &amp; MARKETO</span><span class="marquee__sep">✦</span>
-          <span>NODE.JS &amp; LARAVEL</span><span class="marquee__sep">✦</span>
-          <span>WORDPRESS &amp; SHOPIFY</span><span class="marquee__sep">✦</span>
-          <span>WEB PERFORMANCE &amp; UI</span><span class="marquee__sep">✦</span>
-          <span>AI AGENT WORKFLOWS</span><span class="marquee__sep">✦</span>
+          <span class="marquee__group">
+            <span>TYPESCRIPT &amp; ES6+</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>SINGLE PAGE APPS</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>A/B EXPERIMENTATION &amp; CRO</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>HUBSPOT CMS &amp; MARKETO</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>NODE.JS &amp; LARAVEL</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>WORDPRESS &amp; SHOPIFY</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>WEB PERFORMANCE &amp; UI</span><span class="marquee__sep" aria-hidden="true">✦</span>
+            <span>AI AGENT WORKFLOWS</span><span class="marquee__sep" aria-hidden="true">✦</span>
+          </span>
+          <span class="marquee__group" aria-hidden="true">
+            <span>TYPESCRIPT &amp; ES6+</span><span class="marquee__sep">✦</span>
+            <span>SINGLE PAGE APPS</span><span class="marquee__sep">✦</span>
+            <span>A/B EXPERIMENTATION &amp; CRO</span><span class="marquee__sep">✦</span>
+            <span>HUBSPOT CMS &amp; MARKETO</span><span class="marquee__sep">✦</span>
+            <span>NODE.JS &amp; LARAVEL</span><span class="marquee__sep">✦</span>
+            <span>WORDPRESS &amp; SHOPIFY</span><span class="marquee__sep">✦</span>
+            <span>WEB PERFORMANCE &amp; UI</span><span class="marquee__sep">✦</span>
+            <span>AI AGENT WORKFLOWS</span><span class="marquee__sep">✦</span>
+          </span>
         </div>
       </div>
     </section>
@@ -523,10 +544,10 @@
             <h2 class="section-title">Production Work Across Stacks.</h2>
           </div>
           <div class="filter-bar" role="group" aria-label="Filter projects">
-            <button type="button" class="filter-pill is-active" data-filter="all">All (6)</button>
-            <button type="button" class="filter-pill" data-filter="fullstack">Web Apps &amp; Full-Stack</button>
-            <button type="button" class="filter-pill" data-filter="cro">CRO &amp; AI Systems</button>
-            <button type="button" class="filter-pill" data-filter="martech">CMS &amp; MarTech</button>
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-pill" data-filter="fullstack" aria-pressed="false">Web Apps &amp; Full-Stack</button>
+            <button type="button" class="filter-pill" data-filter="cro" aria-pressed="false">CRO &amp; AI Systems</button>
+            <button type="button" class="filter-pill" data-filter="martech" aria-pressed="false">CMS &amp; MarTech</button>
           </div>
         </div>
 
@@ -706,10 +727,10 @@
           </div>
           <div class="stack-lens-wrap">
             <div class="stack-lens" role="group" aria-label="Highlight skills by focus area">
-              <button type="button" class="filter-pill stack-lens-btn is-active" data-lens="all">All Stack</button>
-              <button type="button" class="filter-pill stack-lens-btn" data-lens="js">JS / Frontend</button>
-              <button type="button" class="filter-pill stack-lens-btn" data-lens="hubspot">HubSpot &amp; MarTech</button>
-              <button type="button" class="filter-pill stack-lens-btn" data-lens="cro">A/B &amp; AI</button>
+              <button type="button" class="filter-pill stack-lens-btn is-active" data-lens="all" aria-pressed="true">All Stack</button>
+              <button type="button" class="filter-pill stack-lens-btn" data-lens="js" aria-pressed="false">JS / Frontend</button>
+              <button type="button" class="filter-pill stack-lens-btn" data-lens="hubspot" aria-pressed="false">HubSpot &amp; MarTech</button>
+              <button type="button" class="filter-pill stack-lens-btn" data-lens="cro" aria-pressed="false">A/B &amp; AI</button>
             </div>
             <p class="stack-lens-hint">Select a focus to highlight matching skills - all listed tools reflect production experience.</p>
           </div>
@@ -823,6 +844,7 @@
           <div class="arch-tabs" role="tablist" aria-label="Engineering discipline stages">
             <button
               class="arch-tab is-active"
+              id="arch-tab-frontend"
               role="tab"
               aria-selected="true"
               aria-controls="arch-panel"
@@ -838,6 +860,7 @@
 
             <button
               class="arch-tab"
+              id="arch-tab-cro"
               role="tab"
               aria-selected="false"
               aria-controls="arch-panel"
@@ -853,6 +876,7 @@
 
             <button
               class="arch-tab"
+              id="arch-tab-martech"
               role="tab"
               aria-selected="false"
               aria-controls="arch-panel"
@@ -868,6 +892,7 @@
 
             <button
               class="arch-tab"
+              id="arch-tab-ai"
               role="tab"
               aria-selected="false"
               aria-controls="arch-panel"
@@ -884,16 +909,16 @@
 
           <!-- Tablet/Mobile View Toggle (Hidden on Desktop >= 1201px) -->
           <div class="arch-view-switch" role="group" aria-label="Switch lab view">
-            <button type="button" class="arch-view-btn is-active" data-lab-view="preview">
+            <button type="button" class="arch-view-btn is-active" data-lab-view="preview" aria-pressed="true">
               Impact Preview
             </button>
-            <button type="button" class="arch-view-btn" data-lab-view="code">
+            <button type="button" class="arch-view-btn" data-lab-view="code" aria-pressed="false">
               Architecture Graphic
             </button>
           </div>
 
           <!-- Interactive Split Inspector -->
-          <div class="arch-stage" id="arch-panel" role="tabpanel" data-active-view="preview">
+          <div class="arch-stage" id="arch-panel" role="tabpanel" aria-labelledby="arch-tab-frontend" data-active-view="preview">
             <!-- Left: Blueprint & Visual Diagram -->
             <div class="arch-code-pane">
               <div class="pane-topbar">
@@ -922,8 +947,8 @@
               <div class="pane-topbar">
                 <span class="mono-xs">SYSTEM IMPACT COMPARISON</span>
                 <div class="mode-switch" role="group" aria-label="Compare legacy vs engineered approach">
-                  <button type="button" class="mode-switch__btn" data-mode="control">Before (Legacy)</button>
-                  <button type="button" class="mode-switch__btn is-active" data-mode="winner">After (Engineered)</button>
+                  <button type="button" class="mode-switch__btn" data-mode="control" aria-pressed="false">Before (Legacy)</button>
+                  <button type="button" class="mode-switch__btn is-active" data-mode="winner" aria-pressed="true">After (Engineered)</button>
                 </div>
               </div>
 
@@ -1041,6 +1066,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=20261208d"></script>
+  <script type="module" src="js/main.js?v=20261209"></script>
 </body>
 </html>

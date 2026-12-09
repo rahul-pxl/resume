@@ -238,7 +238,7 @@ function initSpotlightAndTilt(enableTilt) {
       card.style.setProperty("--mx", `${x}px`);
       card.style.setProperty("--my", `${y}px`);
 
-      if (!tilt) return;
+      if (!tilt || document.documentElement.hasAttribute("data-wcag")) return;
       tilt.tx = (y / rect.height - 0.5) * -5;
       tilt.ty = (x / rect.width - 0.5) * 5;
       tilt.liftTo = -2;
@@ -384,7 +384,11 @@ function initWorkFilters() {
   pills.forEach((pill) => {
     pill.addEventListener("click", () => {
       const filter = pill.dataset.filter;
-      pills.forEach((p) => p.classList.toggle("is-active", p === pill));
+      pills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-pressed", String(active));
+      });
       cards.forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
         card.classList.toggle("is-hidden", !match);
@@ -402,7 +406,11 @@ function initStackLens() {
   btns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const lens = btn.dataset.lens;
-      btns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      btns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
 
       if (lens === "all") {
         ledger.classList.remove("is-filtered");
@@ -431,10 +439,26 @@ function initCaseModal() {
   const challenge = document.getElementById("modal-challenge");
   const execution = document.getElementById("modal-execution");
   const tags = document.getElementById("modal-tags");
+  const landmarks = document.querySelectorAll("body > header, body > main, body > footer");
+  let lastFocused = null;
 
-  function openCase(id) {
+  function setBackgroundInert(state) {
+    landmarks.forEach((el) => {
+      el.inert = state;
+    });
+  }
+
+  function getFocusable() {
+    return Array.from(
+      modal.querySelectorAll('a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => el.offsetParent !== null);
+  }
+
+  function openCase(id, triggerEl) {
     const data = CASE_STUDIES[id];
     if (!data) return;
+
+    lastFocused = triggerEl instanceof HTMLElement ? triggerEl : document.activeElement;
 
     kicker.textContent = data.kicker;
     title.textContent = data.title;
@@ -445,15 +469,29 @@ function initCaseModal() {
 
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    setBackgroundInert(true);
+
+    const closeBtn = modal.querySelector("button[data-close-modal], .case-modal__close");
+    if (closeBtn instanceof HTMLElement) {
+      closeBtn.focus();
+    } else {
+      const focusable = getFocusable();
+      if (focusable[0]) focusable[0].focus();
+    }
   }
 
   function closeCase() {
     modal.hidden = true;
     document.body.style.overflow = "";
+    setBackgroundInert(false);
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus();
+    }
+    lastFocused = null;
   }
 
   document.querySelectorAll("[data-open-case]").forEach((btn) => {
-    btn.addEventListener("click", () => openCase(btn.dataset.openCase));
+    btn.addEventListener("click", () => openCase(btn.dataset.openCase, btn));
   });
 
   modal.querySelectorAll("[data-close-modal]").forEach((el) => {
@@ -461,6 +499,23 @@ function initCaseModal() {
   });
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeCase();
+    if (modal.hidden) return;
+    if (e.key === "Escape") {
+      closeCase();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 }

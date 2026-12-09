@@ -348,22 +348,47 @@ export function initArchitectureLab() {
     metricLift.className = activeMode === "winner" ? "text-accent" : "";
   }
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      activeStage = tab.dataset.stage;
-      tabs.forEach((t) => {
-        const selected = t === tab;
-        t.classList.toggle("is-active", selected);
-        t.setAttribute("aria-selected", String(selected));
-      });
-      render();
+  const tabList = Array.from(tabs);
+
+  function activateTab(tab, moveFocus = false) {
+    activeStage = tab.dataset.stage;
+    tabList.forEach((t) => {
+      const selected = t === tab;
+      t.classList.toggle("is-active", selected);
+      t.setAttribute("aria-selected", String(selected));
+    });
+    if (stagePanel && tab.id) {
+      stagePanel.setAttribute("aria-labelledby", tab.id);
+    }
+    render();
+    if (moveFocus) tab.focus();
+  }
+
+  tabList.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+
+    tab.addEventListener("keydown", (e) => {
+      let nextIndex = -1;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % tabList.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabList.length) % tabList.length;
+      else if (e.key === "Home") nextIndex = 0;
+      else if (e.key === "End") nextIndex = tabList.length - 1;
+
+      if (nextIndex !== -1) {
+        e.preventDefault();
+        activateTab(tabList[nextIndex], true);
+      }
     });
   });
 
   modeBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeMode = btn.dataset.mode;
-      modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      modeBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       render();
     });
   });
@@ -371,7 +396,11 @@ export function initArchitectureLab() {
   viewBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const view = btn.dataset.labView;
-      viewBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      viewBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       if (stagePanel) stagePanel.setAttribute("data-active-view", view);
     });
   });
