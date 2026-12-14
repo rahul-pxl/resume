@@ -117,7 +117,7 @@ const STAGES = {
     visual: `<svg class="arch-diagram-svg" viewBox="0 0 540 230" role="img" aria-label="Anti-flicker A/B experimentation split architecture">
       ${SVG_DEFS}
       <text x="12" y="18" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="1">ANTI-FLICKER GUARD → TRAFFIC SPLIT → VERIFIED CONVERSION LIFT</text>
-      ${svgBox(12, 74, 138, 82, "STEP 01 · GATE", "Pre-Hide Lock", "5–10 ms · Zero FOOC", "accent")}
+      ${svgBox(12, 74, 138, 82, "STEP 01 · GATE", "Pre-Hide Lock", "Site-Tuned · Zero FOOC", "accent")}
       <line x1="150" y1="100" x2="188" y2="70" stroke="var(--text-dim)" stroke-width="1.4" marker-end="url(#arrow-muted)" />
       <line x1="150" y1="128" x2="188" y2="158" stroke="var(--mint)" stroke-width="1.7" marker-end="url(#arrow-mint)" />
       ${svgBox(192, 34, 160, 68, "CONTROL (50%)", "Original Page", "Baseline Funnel", "neutral")}
@@ -146,14 +146,14 @@ const STAGES = {
       winner: {
         badge: "AFTER · DETERMINISTIC ANTI-FLICKER ENGINE",
         title: "Idempotent Observer + Pre-Paint Style Guard",
-        desc: "Minimal 5–10 ms flicker (tool-dependent) and automatic SPA route sync across VWO, Kameleoon, Intellimize, and Varify.io.",
+        desc: "Minimal flicker (client-site dependent) and automatic SPA route sync across VWO, Kameleoon, Intellimize, and Varify.io.",
         fields: [
-          { k: "Visual Paint", v: "5–10 ms Pre-Paint Lock" },
+          { k: "Visual Paint", v: "Pre-Paint Anti-Flicker Lock" },
           { k: "SPA Routes", v: "History + Observer Sync" },
           { k: "Safety", v: "Idempotent Attribute Guard" },
           { k: "Outcome", v: "50%–200% Client Lifts" },
         ],
-        flicker: "5–10 ms Anti-Flicker",
+        flicker: "Minimal Anti-Flicker",
         editor: "4+ CRO Platforms",
         lift: "+50% to +200%",
       },

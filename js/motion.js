@@ -17,11 +17,108 @@ const CASE_STUDIES = {
       "Modern B2B SaaS marketing sites run on dynamic SPAs, hydration frameworks, and strict CSPs where naive DOM scripts cause FOOC (flash of original content) or break event handlers.",
     execution: [
       "Used MutationObserver and History API route listeners to keep experiments resilient across SPA route changes.",
-      "Applied anti-flicker pre-hide gates and synchronous style injection to keep client-side test flicker minimal (~5–10 ms).",
+      "Applied anti-flicker pre-hide gates and synchronous style injection for minimal layout flicker across dynamic client sites.",
       "Structured modular ES6+/TypeScript experiment bundles isolated from host site regressions.",
       "Verified cross-browser parity, Core Web Vitals, and responsive breakpoints prior to launch.",
     ],
     tags: ["TypeScript", "VWO", "Kameleoon", "Intellimize", "Varify.io", "DOM APIs"],
+  },
+  "crewledger": {
+    kicker: "MADE WITH AI · PRE-LAUNCH · PRIVATE SOURCE",
+    title: "CrewLedger (Mistri Khata) — Contractor Operations & Financial Ledger",
+    summary:
+      "AI-architected proprietary full-stack platform (internally branded Mistri Khata) currently in pre-launch development for carpentry contractors to track daily site attendance, material logs, cash/UPI flows, and CA/GST compliance exports.",
+    challenge:
+      "On-site contractors need one-handed mobile speed, offline resilience on low-connectivity sites, strict multi-tenant data isolation, and accurate CA/ITR & GST reporting.",
+    execution: [
+      "Architected with Next.js 16 (App Router + Turbopack), React 19, TypeScript (strict mode), and Tailwind CSS.",
+      "Implemented multi-tenant RBAC with signed JWT HTTP-only cookies (jose), bcryptjs hashing, Zod validation, and Prisma / PostgreSQL schema.",
+      "Built offline-first PWA support (Service Worker + localStorage queue), Capacitor Android wrapper, SheetJS multi-sheet Excel exports, and jsPDF receipts.",
+      "Added automated Node calculation and E2E API/RBAC verification scripts alongside Docker deployment configs.",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "PWA / Android", "Private Source"],
+  },
+  "ledgerpulse": {
+    kicker: "MADE WITH AI · PRE-LAUNCH · PRIVATE SOURCE",
+    title: "LedgerPulse (RD Mitra) — Field Collection & Daily Deposit Tracker",
+    summary:
+      "AI-architected proprietary mobile-first web platform (internally branded RD Mitra) currently in pre-launch development for collection agents to manage assigned shops, record daily deposits with GPS verification, and reconcile ledgers.",
+    challenge:
+      "Field collection agents operate on mobile devices in real time and require validated deposit logging, strict schema integrity between client and server, and audit-ready history.",
+    execution: [
+      "Built React 18 + TypeScript (Vite) frontend with Wouter routing, TanStack React Query, Radix/shadcn UI, and React Hook Form + Zod.",
+      "Engineered Express.js + TypeScript REST APIs backed by PostgreSQL and Drizzle ORM with shared client/server Zod schemas.",
+      "Configured Docker Compose workflows with automatic Drizzle database migrations and shop seed scripts.",
+    ],
+    tags: ["React", "TypeScript", "Express", "PostgreSQL", "Docker", "Private Source"],
+  },
+  "getpayslip": {
+    kicker: "HAND-MADE · PRIVATE SOURCE · 4 YRS IN PRODUCTION",
+    title: "GetPayslip — Automated Salary Statement Platform",
+    summary:
+      "Hand-crafted proprietary Web and Android application built to simplify accessing and viewing employee salary statements—running in production for 4 years before being integrated into the client's main portal.",
+    challenge:
+      "Employees struggled to access monthly salary slips cleanly across mobile and desktop, while administrators needed reliable bulk ingestion from the existing client portal.",
+    execution: [
+      "Engineered a Laravel + MySQL backend with paired Web and Android applications for instant employee salary statement lookup.",
+      "Built bulk automation to fetch salary slips directly from the client-provided portal, paired with a fallback Excel upload pipeline.",
+      "Operated reliably for 4 years in a live multi-employee workflow until the client absorbed the capability into its primary portal.",
+    ],
+    tags: ["Laravel", "MySQL", "Web + Android", "Bulk Automation", "Private Source"],
+  },
+  "dairy-management": {
+    kicker: "HAND-MADE · PRIVATE SOURCE · DOOR-TO-DOOR DAIRY",
+    title: "Dairy Management — Financial & Delivery Verification System",
+    summary:
+      "Hand-crafted proprietary full-stack dairy operations platform built for Rajlaxmi Dairy—managing door-to-door milk delivery finances, customer billing, and field delivery verification across Web and Android.",
+    challenge:
+      "Door-to-door milk businesses lose revenue when daily deliveries, customer balances, and field agent drop-offs aren't verified in real time.",
+    execution: [
+      "Built on Laravel and MySQL powering Web administration dashboards and Android mobile apps.",
+      "Created a dedicated Delivery Boy Android app equipped with a scanner to verify deliveries against printed scanner cards issued to customers at initial booking.",
+      "Managed complete financial ledgers, customer billing cycles, and delivery completion audit trails.",
+    ],
+    tags: ["Laravel", "MySQL", "Web + Android", "Scanner Tracking", "Private Source"],
+  },
+  "it-source-bharat": {
+    kicker: "HAND-MADE · LIVE CLIENT WEBSITE",
+    title: "IT Source Bharat — Enterprise Infrastructure & Security Portal",
+    summary:
+      "Hand-coded responsive corporate website built for IT Source Bharat (itsourcebharat.com), showcasing CCTV surveillance, IP-PBX communication, enterprise networking, and AMC services.",
+    challenge:
+      "Needed a fast, clear, conversion-ready web presence organizing multiple hardware and enterprise networking service verticals for commercial and industrial buyers.",
+    execution: [
+      "Designed and coded responsive layouts in semantic HTML5, CSS3, and modular JavaScript.",
+      "Structured service catalogs, AMC consultation pathways, and mobile-friendly contact journeys.",
+      "Deployed and live at https://www.itsourcebharat.com/.",
+    ],
+    tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI", "Live Production"],
+  },
+  "ponic-house": {
+    kicker: "HAND-MADE · PRIVATE SOURCE · WORDPRESS E-COMMERCE",
+    title: "Ponic House — Product Catalog & Brand Storefront",
+    summary:
+      "Hand-crafted WordPress website and product catalog featuring custom visual branding, structured theme configuration, and MySQL database management.",
+    challenge:
+      "Deliver an editable, brand-cohesive product storefront with organized media assets and reliable database backups.",
+    execution: [
+      "Built custom WordPress storefront templates, theme configuration, and product presentation pages.",
+      "Integrated custom brand typography, logos, print/sticker media assets, and MySQL catalog persistence.",
+    ],
+    tags: ["WordPress", "PHP", "MySQL", "Brand UI", "Private Source"],
+  },
+  "saisha": {
+    kicker: "HAND-MADE · PRIVATE SOURCE · CORPORATE WEB BUILD",
+    title: "Saisha — Multi-Page Corporate Website",
+    summary:
+      "Hand-coded multi-page corporate website engineered with modular SCSS/CSS3, interactive JavaScript, and PHP server-side form processing.",
+    challenge:
+      "Provide a clean, fast-loading multi-page corporate presence with working inquiry and newsletter workflows without heavy CMS bloat.",
+    execution: [
+      "Built responsive landing, service, portfolio, and blog detail templates using HTML5, SCSS, and JavaScript.",
+      "Implemented server-side PHP handlers for contact inquiries and newsletter subscriptions.",
+    ],
+    tags: ["HTML5", "SCSS", "JavaScript", "PHP", "Private Source"],
   },
   "ai-skills": {
     kicker: "SPIRALYZE · AI-ASSISTED WORKFLOW",
@@ -65,6 +162,34 @@ const CASE_STUDIES = {
     ],
     tags: ["Laravel", "PHP", "Angular", "Node.js", "LoopBack.io", "REST APIs", "Shopify"],
   },
+  "dom-perf": {
+    kicker: "WEB PERFORMANCE · OBSERVERS · FORM INTEGRATIONS",
+    title: "DOM Observers, Motion UI & Core Web Vitals",
+    summary:
+      "Built resilient DOM instrumentation, smooth animation architectures, HubSpot form integrations, and cross-browser debugging workflows for high-traffic B2B marketing sites and SPAs.",
+    challenge:
+      "Dynamic hydration frameworks, third-party scripts, and unoptimized animations often cause layout shifts, broken form listeners, and sluggish Interaction to Next Paint (INP).",
+    execution: [
+      "Engineered scoped MutationObservers and SPA History API hooks to reliably attach UI and tracking logic without polling overhead.",
+      "Implemented GPU-composited CSS animations and animation libraries tuned for responsiveness and minimal layout shift.",
+      "Delivered custom HubSpot Form Integrations, cross-browser compatibility QA, and technical SEO structure.",
+    ],
+    tags: ["MutationObservers", "CSS Animation", "Web Performance", "HubSpot Forms", "Debugging", "Technical SEO"],
+  },
+  "web-android-db": {
+    kicker: "WEB + ANDROID · DATABASES · CLOUD DEPLOYMENT",
+    title: "Web + Android Systems, Databases & Cloud Hosting",
+    summary:
+      "Architected and deployed full-stack web and Android applications supported by relational and NoSQL databases, bulk portal automation, and production cloud/VPS infrastructure.",
+    challenge:
+      "Operational platforms—from a 4-year salary statement platform to door-to-door dairy delivery tracking—require reliable data integrity, multi-device sync, and zero-drama hosting.",
+    execution: [
+      "Modeled production schemas across PostgreSQL, MySQL, MariaDB, and MongoDB using Prisma, Drizzle ORM, and Laravel Eloquent.",
+      "Paired Laravel/Node.js REST APIs with Android mobile apps (including barcode/QR delivery scanning and Capacitor PWA builds).",
+      "Managed end-to-end hosting, CI/Docker builds, and production deployments across Vercel and Linux VPS environments.",
+    ],
+    tags: ["PostgreSQL", "MySQL / MariaDB", "MongoDB", "Web + Android", "Vercel", "VPS / Docker"],
+  },
 };
 
 export function initMotion({ showToast } = {}) {
@@ -75,6 +200,7 @@ export function initMotion({ showToast } = {}) {
   initScrollChoreography();
   initSpotlightAndTilt(finePointer && !prefersReduced);
   initWorkFilters();
+  initPortfolioFilters();
   initStackLens();
   initCaseModal();
 
@@ -391,6 +517,30 @@ function initWorkFilters() {
       });
       cards.forEach((card) => {
         const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+}
+
+function initPortfolioFilters() {
+  const pills = document.querySelectorAll(".portfolio .filter-pill");
+  const cards = document.querySelectorAll(".project-card");
+  if (!pills.length || !cards.length) return;
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const filter = pill.dataset.portfolioFilter;
+      pills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-pressed", String(active));
+      });
+      cards.forEach((card) => {
+        const match =
+          filter === "all" ||
+          card.dataset.build === filter ||
+          card.dataset.kind === filter;
         card.classList.toggle("is-hidden", !match);
       });
     });

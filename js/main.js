@@ -1,6 +1,5 @@
 import { initWebGLHero } from "./webgl-hero.js?v=20261209";
-import { initArchitectureLab } from "./architecture.js?v=20261209";
-import { initMotion } from "./motion.js?v=20261209";
+import { initMotion } from "./motion.js?v=20261214d";
 
 document.documentElement.classList.remove("no-js");
 
@@ -10,20 +9,22 @@ function runPreloader() {
   const counter = document.getElementById("preloader-counter");
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const finish = () => {
-    document.body.classList.add("is-ready");
+  // Reveal page immediately so hero LCP is never blocked
+  document.body.classList.add("is-ready");
+  document.querySelectorAll(".hero .reveal-fade").forEach((el) => el.classList.add("is-visible"));
+
+  const dismissDock = () => {
     if (preloader) preloader.classList.add("is-done");
-    document.querySelectorAll(".hero .reveal-fade").forEach((el) => el.classList.add("is-visible"));
   };
 
   if (!preloader || prefersReduced) {
-    finish();
+    dismissDock();
     return;
   }
 
   let progress = 0;
   const start = performance.now();
-  const duration = 620;
+  const duration = 520;
 
   function step(now) {
     const elapsed = now - start;
@@ -34,7 +35,7 @@ function runPreloader() {
     if (progress < 100) {
       requestAnimationFrame(step);
     } else {
-      setTimeout(finish, 90);
+      setTimeout(dismissDock, 160);
     }
   }
 
@@ -192,7 +193,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initWcagToggle(showToast);
   initMobileMenu();
   initLiveClock();
-  initArchitectureLab();
   initMotion({ showToast });
 
   initWebGLHero({
