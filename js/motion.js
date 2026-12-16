@@ -12,7 +12,7 @@ const CASE_STUDIES = {
     kicker: "SPIRALYZE · MULTI-PLATFORM EXPERIMENTATION",
     title: "Flicker-Free Multi-Platform CRO Engineering",
     summary:
-      "Engineered production A/B and multivariate experiments across VWO, Kameleoon, Intellimize, and Varify.io on React/Angular SPAs, WordPress, Shopify, and HubSpot sites—supporting Spiralyze's 30%+ conversion lift benchmark (and 20%–125% individual case-study lifts).",
+      "Engineered production A/B and multivariate experiments across VWO, Kameleoon, Intellimize, and Varify.io on React/Angular SPAs, WordPress, Shopify, and HubSpot sites—supporting Spiralyze's 30%+ conversion lift benchmark (and 20%-125% individual case-study lifts).",
     challenge:
       "Modern B2B SaaS marketing sites run on dynamic SPAs, hydration frameworks, and strict CSPs where naive DOM scripts cause FOOC (flash of original content) or break event handlers.",
     execution: [

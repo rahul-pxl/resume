@@ -21,7 +21,7 @@ First read `rahul-career-advisor` ([SKILL.md](../rahul-career-advisor/SKILL.md) 
    - *HubSpot:* Primarily Design Manager (`HubL`, `HubDB`, `HubSpot CLI`, templates, custom modules, forms). Clients owned marketing automation.
    - *Other CMS:* Marketo, Instapage, basic Webflow & WordPress pages.
    - *Full-Stack / AI:* Modern **Next.js 16 + React 19 + TypeScript + Prisma/PostgreSQL** (`Mistri Khata`) and **React 18 + Vite + Express + Drizzle + PostgreSQL** (`RD-Mitra`), plus historical PHP/Laravel, Angular, Node.js, MySQL, MariaDB, MongoDB.
-3. **Compensation Gate:** Check whether the role aligns with Rahul's **₹60–80+ LPA (~$70k–$95k+ USD/yr)** target or serves as a strategic stepping stone/retainer.
+3. **Compensation Gate:** Check whether the role aligns with Rahul's **₹60-80+ LPA (~$70k-$95k+ USD/yr)** target or serves as a strategic stepping stone/retainer.
 
 ## 2. Tailoring Guidelines
 

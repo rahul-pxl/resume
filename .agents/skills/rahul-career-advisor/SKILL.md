@@ -19,7 +19,7 @@ Use this skill to maintain full continuity across conversations and AI tools (An
    - **NEVER hardcode fixed render/flicker millisecond metrics**—always state *"minimal layout flicker / flicker-free execution (dependent on client site)"*.
    - **ALWAYS skip `Wizlge`** and **ignore `RD-AppZip`** in all project discussions, scans, and portfolios.
 3. **Evaluate Roles Against Career Target & Visa Reality:**
-   - Rahul is an **Indian Citizen** in the Greater Nagpur Area, India, with **no US/Canada work permit**, targeting **₹60–80+ LPA (~$70k–$95k+ USD/yr)** remotely via international **Software Consultant / independent contractor / EOR** engagements or top-tier India remote roles.
+   - Rahul is an **Indian Citizen** in the Greater Nagpur Area, India, with **no US/Canada work permit**, targeting **₹60-80+ LPA (~$70k-$95k+ USD/yr)** remotely via international **Software Consultant / independent contractor / EOR** engagements or top-tier India remote roles.
    - Immediately flag US/Canada W-2-only or local-sponsorship-restricted roles as ineligible unless they explicitly support international Software Consultants / contractors in India.
 4. **Apply Strategic Framing:**
    - Frame current AI-built products (**Mistri Khata**, **RD-Mitra**) as **AI-Accelerated Full-Stack Product Engineering** (architecture, RBAC, DB modeling, QA, cost control)—never as casual "vibe coding".

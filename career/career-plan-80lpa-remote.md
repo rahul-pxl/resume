@@ -1,9 +1,9 @@
-# Global Remote Career Strategy Plan (Target: ₹60–80+ LPA / $70k–$95k+ USD Remote)
+# Global Remote Career Strategy Plan (Target: ₹60-80+ LPA / $70k-$95k+ USD Remote)
 
 **Candidate:** Rahul Dahake  
 **Location & Citizenship:** Greater Nagpur Area, India (Indian Citizen; no US/Canada work permit)  
 **Target Engagement Model:** Remote International Software Consultant / Independent Contractor / EOR (or top-tier India Remote)  
-**Target Compensation:** ₹60–80+ LPA (~$70,000–$95,000+ USD/year or ~$5,800–$8,000+/month / ~$38–$55+/hr full-time equivalent)  
+**Target Compensation:** ₹60-80+ LPA (~$70,000-$95,000+ USD/year or ~$5,800-$8,000+/month / ~$38-$55+/hr full-time equivalent)  
 **Last Updated:** December 14, 2026
 
 ---
@@ -20,7 +20,7 @@
 
 ### What You Truly Own Today (Verified Scope)
 1. **10+ Years Web & Frontend Engineering:** Strong HTML5, CSS3/SCSS, JavaScript (ES6+), TypeScript, DOM manipulation, cross-browser QA, and performance-conscious UI delivery.
-2. **5 Years US Remote Tenure (Spiralyze, Dec 2021 – Nov 2026):**
+2. **5 Years US Remote Tenure (Spiralyze, Dec 2021 - Nov 2026):**
    - **CRO Experimentation Engineering:** Built and deployed production A/B and multivariate tests across **VWO, Kameleoon, Intellimize, and Varify.io** with pixel-accurate UI and minimal layout flicker (exact render/flicker timing varies by client site).
    - **Scope Boundary:** Focused purely on test code development and deployment; PMs and Analytics teams handled post-launch data and analytics. Basic Google Tag Manager (GTM) knowledge only.
 3. **HubSpot CMS & MarTech Page Development:**
@@ -29,19 +29,19 @@
 4. **Earlier & Freelance Stack:**
    - **Angular / AngularJS:** ~5 years ago (freelance) and earlier enterprise web apps.
    - **PHP / Laravel:** In-office (~7 years ago) and freelance (~3 years ago).
-   - **React:** Studied basics ~2–3 years ago before being moved to other projects; however, current AI-assisted projects (**Mistri Khata** and **RD-Mitra**) use modern **React 18/19 + Next.js 16 + TypeScript**.
+   - **React:** Studied basics ~2-3 years ago before being moved to other projects; however, current AI-assisted projects (**Mistri Khata** and **RD-Mitra**) use modern **React 18/19 + Next.js 16 + TypeScript**.
    - **Databases:** Relational and NoSQL experience across **MySQL, MariaDB, PostgreSQL, and MongoDB**.
 5. **AI-Assisted Engineering:** Currently building end-to-end full-stack products (**Mistri Khata** and **RD-Mitra**) using AI-accelerated development guided by 10+ years of software engineering judgment on quality, usability, security, and infrastructure/token cost.
 
 ---
 
-## 2. Brutally Honest Market Reality Check for ₹60–80 LPA
+## 2. Brutally Honest Market Reality Check for ₹60-80 LPA
 
-Reaching **₹60–80+ LPA (~$70,000–$95,000+ USD/yr)** remotely from India without a US work permit is **achievable**, **but NOT by applying to standard HubSpot Design Manager or pure A/B-test scripting roles**.
+Reaching **₹60-80+ LPA (~$70,000-$95,000+ USD/yr)** remotely from India without a US work permit is **achievable**, **but NOT by applying to standard HubSpot Design Manager or pure A/B-test scripting roles**.
 
-### Why Pure HubSpot Design Manager / Basic CRO Won't Hit ₹60–80 LPA Alone
-- Basic Figma-to-HubSpot Design Manager slicing is heavily commoditized by AI scaffolding and low-rate agencies (typically ₹12–28 LPA in India or $20–$35/hr internationally).
-- High-paying US/EU remote engineering roles ($70k–$125k+/yr) require one or more of:
+### Why Pure HubSpot Design Manager / Basic CRO Won't Hit ₹60-80 LPA Alone
+- Basic Figma-to-HubSpot Design Manager slicing is heavily commoditized by AI scaffolding and low-rate agencies (typically ₹12-28 LPA in India or $20-$35/hr internationally).
+- High-paying US/EU remote engineering roles ($70k-$125k+/yr) require one or more of:
   1. **Modern Full-Stack / React + TypeScript ownership** (able to pass live architectural & React/TS coding interviews), OR
   2. **Deep HubSpot Technical Architecture** (HubSpot CMS React + Private Apps + REST APIs + Serverless Functions + Custom-Coded Workflow Actions / UI Extensions), OR
   3. **Senior CRO + Growth Web Engineering Ownership** (Experimentation + GTM/GA4 event instrumentation + CMS rollouts + Core Web Vitals), OR
@@ -54,21 +54,21 @@ Reaching **₹60–80+ LPA (~$70,000–$95,000+ USD/yr)** remotely from India wi
 
 ---
 
-## 3. Three Realistic Paths to Hit ₹60–80+ LPA
+## 3. Three Realistic Paths to Hit ₹60-80+ LPA
 
 ### Path A: HubSpot Technical / CMS React + API Integration Consultant (Fastest HubSpot Upside)
 - **Target Roles:** Senior HubSpot Solutions Developer, HubSpot CMS & Integrations Engineer, MarTech Web Engineer (International Remote Consultant).
-- **What Pays $45–$70/hr ($75k–$115k/yr):** Combining your existing HubSpot Design Manager/HubL/HubDB/CLI skills with **HubSpot CMS React**, **Private Apps**, **REST APIs & Webhooks**, **Serverless Functions**, and **Custom-Coded Workflow Actions**.
-- **Gap to Close:** 2–3 weeks of focused hands-on HubSpot API/Projects/CMS React practice + 1 public demo repo.
+- **What Pays $45-$70/hr ($75k-$115k/yr):** Combining your existing HubSpot Design Manager/HubL/HubDB/CLI skills with **HubSpot CMS React**, **Private Apps**, **REST APIs & Webhooks**, **Serverless Functions**, and **Custom-Coded Workflow Actions**.
+- **Gap to Close:** 2-3 weeks of focused hands-on HubSpot API/Projects/CMS React practice + 1 public demo repo.
 
 ### Path B: Senior CRO & Growth Engineering Consultant (Strongest Immediate Proof)
 - **Target Roles:** Senior CRO Engineer, Growth Web Engineer, Experimentation & MarTech Lead (US/EU CRO agencies & B2B SaaS Growth teams).
-- **What Pays $40–$65/hr ($70k–$105k/yr):** Your 5-year Spiralyze background + **GTM (`dataLayer.push`) + GA4 event tracking** + **Core Web Vitals / performance** + multi-CMS execution (HubSpot, Webflow, WordPress, Next.js).
+- **What Pays $40-$65/hr ($70k-$105k/yr):** Your 5-year Spiralyze background + **GTM (`dataLayer.push`) + GA4 event tracking** + **Core Web Vitals / performance** + multi-CMS execution (HubSpot, Webflow, WordPress, Next.js).
 - **Gap to Close:** 1 week on GTM + GA4 event tracking and 1 week on Webflow CMS + Core Web Vitals optimization.
 
 ### Path C: AI-Accelerated Senior Full-Stack / Dual-Retainer Consultant (Highest Ceiling)
 - **Option C1 (Single High-Comp Role):** Position as a Senior Full-Stack / Frontend Engineer (Next.js, React, TypeScript, Node.js/Express, PostgreSQL) using **Mistri Khata** and **RD-Mitra** as live deployed proof—after refreshing React/TypeScript fundamentals so you pass live technical interviews cold.
-- **Option C2 (Dual-Retainer Software Consultant Model):** Two concurrent, timezone-aligned international retainers at $3,500–$4,500/mo each (e.g., one HubSpot CMS/API retainer + one CRO/Growth frontend retainer = $7,000–$9,000/mo ≈ ₹60–80+ LPA), operating legitimately as an independent Software Consultant with non-overlapping deliverables.
+- **Option C2 (Dual-Retainer Software Consultant Model):** Two concurrent, timezone-aligned international retainers at $3,500-$4,500/mo each (e.g., one HubSpot CMS/API retainer + one CRO/Growth frontend retainer = $7,000-$9,000/mo ≈ ₹60-80+ LPA), operating legitimately as an independent Software Consultant with non-overlapping deliverables.
 
 ---
 
@@ -107,14 +107,14 @@ Even where older client deployments aged out or were absorbed by client portals,
 
 ## 6. High-Leverage Outreach & Job Channels (India Citizen / No US Permit)
 
-1. **Direct Software Consultant Outreach (Highest ROI for ₹60–80 LPA):**
+1. **Direct Software Consultant Outreach (Highest ROI for ₹60-80 LPA):**
    - Identify **20+ global CRO agencies** (US/UK/EU/AU) and **30+ Elite/Diamond HubSpot Solutions Partners** that hire international contractors.
    - Message Heads of Engineering / CRO / Delivery directly on LinkedIn with:
      - 5 yrs US remote CRO + HubSpot CMS track record (Spiralyze),
-     - Link to `rahuld.me` + 60–90s Loom demo of Mistri Khata / HubSpot CMS React / CRO architecture,
+     - Link to `rahuld.me` + 60-90s Loom demo of Mistri Khata / HubSpot CMS React / CRO architecture,
      - Clear "Software Consultant / Independent Contractor (IST with US/EU overlap)" framing.
 2. **Global Remote Job Boards (Filter for Worldwide / Contractor / India-Eligible):**
    - `We Work Remotely`, `Remotive`, `Jobspresso`, `Jobgether`, `HireSpot`, `Working Nomads`, `Wellfound`, `LinkedIn (Remote India + Worldwide Contractor)`.
    - Skip US/Canada-only W-2 requisitions requiring local work authorization without sponsorship.
 3. **Upwork / Direct Consulting Retainers:**
-   - Ignore low-budget one-off fixes ($250–$500). Bid exclusively on **long-term US/EU agency retainers** ($40–$65+/hr) for HubSpot CMS + CRO + Webflow/Next.js builds.
+   - Ignore low-budget one-off fixes ($250-$500). Bid exclusively on **long-term US/EU agency retainers** ($40-$65+/hr) for HubSpot CMS + CRO + Webflow/Next.js builds.

@@ -4,7 +4,7 @@
 - **Name:** Rahul Dahake
 - **Location & Citizenship:** Greater Nagpur Area, India (IST / UTC+05:30). Citizen of India; no US/Canada work permit.
 - **Engagement Model:** Remote International Software Consultant / Independent Contractor / EOR (same consultant model used for Spiralyze US Remote) or India Remote.
-- **Target Compensation:** ₹60–80+ LPA (~$70,000–$95,000+ USD/yr | ~$5,800–$8,000+/mo | ~$38–$55+/hr FTE).
+- **Target Compensation:** ₹60-80+ LPA (~$70,000-$95,000+ USD/yr | ~$5,800-$8,000+/mo | ~$38-$55+/hr FTE).
 - **Target Domains:** CRO Experimentation + HubSpot CMS/Integrations + Growth/Full-Stack Web Engineering.
 - **Email:** rahul.dahake9@gmail.com
 - **Website / Portfolio:** https://rahuld.me/
@@ -14,21 +14,21 @@
 - **GitHub:** https://github.com/rahul-pxl
 
 ## 2. Work History & Honest Technical Boundaries
-- **Senior Frontend Developer — Spiralyze (US Remote, Dec 2021 – Nov 2026):**
-  - *CRO Scope:* Built and deployed production A/B and multivariate tests across **VWO, Kameleoon, Intellimize, and Varify.io** with minimal layout flicker (exact timing depends on the client site; **never hardcode fixed millisecond flicker values**), supporting Spiralyze's **30%+ conversion lift benchmark** (**20%–125%** published case-study lifts; **never claim 50%–200%**). Purely test code development & deployment; PMs and Analytics teams handled post-launch data and tracking. **GTM knowledge is basic only** (active upskilling target).
+- **Senior Frontend Developer — Spiralyze (US Remote, Dec 2021 - Nov 2026):**
+  - *CRO Scope:* Built and deployed production A/B and multivariate tests across **VWO, Kameleoon, Intellimize, and Varify.io** with minimal layout flicker (exact timing depends on the client site; **never hardcode fixed millisecond flicker values**), supporting Spiralyze's **30%+ conversion lift benchmark** (**20%-125%** published case-study lifts; **never claim 50%-200%**). Purely test code development & deployment; PMs and Analytics teams handled post-launch data and tracking. **GTM knowledge is basic only** (active upskilling target).
   - *HubSpot Scope:* Mostly **Design Manager**—templates, custom modules, forms, pages, **HubL, HubDB, HubSpot CLI** to roll out winning variants into live portals. Marketing automation/workflows were handled by clients.
   - *Other MarTech:* Occasional **Marketo** and **Instapage** page development; a couple of pages in **Webflow** and **WordPress**.
   - *AI Workflow Automation:* Built custom AI skills that fetch **Asana** tickets/specs, pull & analyze **Figma** designs to generate experiment code, connect **Chrome DevTools** to open Chrome and test generated code directly on the live site, iteratively fix missing pieces, and run standard **QA checklists** to auto-fix issues and list remaining items.
-- **Senior Web Developer — MRR Soft Inc. (Nagpur, India, May 2019 – Dec 2021):** Engineering delivery & frontend/backend problem solving.
-- **Senior Web Developer — GDiz Software Pvt Ltd (Pune, India, Feb 2018 – Apr 2019):** Full-stack Laravel, REST APIs, JSON, deployment.
-- **Web Developer — BigBox Infosoft LLP (Pune, India, Apr 2015 – Jan 2018):** PHP, Laravel, JS, Bootstrap, Angular Material, UI Kit, REST APIs (do not include AngularJS).
-- **Independent Freelancer (2012–2020 & periodic projects):**
+- **Senior Web Developer — MRR Soft Inc. (Nagpur, India, May 2019 - Dec 2021):** Engineering delivery & frontend/backend problem solving.
+- **Senior Web Developer — GDiz Software Pvt Ltd (Pune, India, Feb 2018 - Apr 2019):** Full-stack Laravel, REST APIs, JSON, deployment.
+- **Web Developer — BigBox Infosoft LLP (Pune, India, Apr 2015 - Jan 2018):** PHP, Laravel, JS, Bootstrap, Angular Material, UI Kit, REST APIs (do not include AngularJS).
+- **Independent Freelancer (2012-2020 & periodic projects):**
   - **Angular:** Used ~5 years ago in freelance work.
   - **Laravel:** Used in-office ~7 years ago and freelance ~3 years ago.
-  - **React:** Studied basics ~2–3 years ago before being moved to other projects; now actively used in AI-architected projects (`CrewLedger (Mistri Khata)` & `LedgerPulse (RD Mitra)`).
+  - **React:** Studied basics ~2-3 years ago before being moved to other projects; now actively used in AI-architected projects (`CrewLedger (Mistri Khata)` & `LedgerPulse (RD Mitra)`).
   - **Databases:** MySQL, MariaDB, PostgreSQL, MongoDB.
   - **Historical Client Reality:** Some older freelance projects are unlisted and no longer live on client domains because clients stopped using them or disputed paid upgrades after the 1-year contract upgrade window expired.
-- **Education:** MCA (2012–2015), BCA (2008–2012) — Sinhgad Institute of Business Administration and Research.
+- **Education:** MCA (2012-2015), BCA (2008-2012) — Sinhgad Institute of Business Administration and Research.
 
 ## 3. Verified Local & Client Project Inventory (`H:\Projects`)
 > **STRICT EXCLUSION & PRIVACY RULES:**

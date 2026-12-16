@@ -1,7 +1,7 @@
-# 8-Week Free Learning Timetable (Bridge to ₹60–80+ LPA Remote Roles)
+# 8-Week Free Learning Timetable (Bridge to ₹60-80+ LPA Remote Roles)
 
 **Goal:** Close the exact technical and interview gaps between your current 10+ year CRO/HubSpot CMS profile and the highest-paying remote consulting & full-stack roles—using **100% free YouTube courses and official documentation**.  
-**Time Commitment:** ~2 hours/day (Mon–Fri) + ~3–4 hours/day (Sat–Sun) (~16–18 hrs/week).  
+**Time Commitment:** ~2 hours/day (Mon-Fri) + ~3-4 hours/day (Sat-Sun) (~16-18 hrs/week).  
 **Rule:** Every week ends with a **verifiable deployed artifact or GitHub commit**, not passive video watching.
 
 ---
@@ -14,15 +14,15 @@
   - **Text Guides (`analyticsmania.com`):** GTM Data Layer & GA4 Event Tracking guides (https://www.analyticsmania.com)
   - **Free Course (`measureschool.com` / `@MeasureSchool`):** *Google Tag Manager for Beginners Free Course* & GA4 DebugView tutorials (https://measureschool.com | https://www.youtube.com/@MeasureSchool)
 - **Daily Schedule:**
-  - **Mon–Tue (4h):** Watch Analytics Mania GTM + Data Layer tutorials. Practice writing `window.dataLayer.push({ event: ..., ... })` syntax.
-  - **Wed–Thu (4h):** Set up a free GTM container + GA4 property on a test site (e.g., local clone of `rahuld.me` or test landing page). Configure **Custom Event Triggers** and **Data Layer Variables (DLVs)**.
+  - **Mon-Tue (4h):** Watch Analytics Mania GTM + Data Layer tutorials. Practice writing `window.dataLayer.push({ event: ..., ... })` syntax.
+  - **Wed-Thu (4h):** Set up a free GTM container + GA4 property on a test site (e.g., local clone of `rahuld.me` or test landing page). Configure **Custom Event Triggers** and **Data Layer Variables (DLVs)**.
   - **Fri (2h):** Practice firing GTM events from a simulated A/B test variant (e.g., variant impression + CTA click + form submit) and verifying in **GTM Preview Mode** and **GA4 DebugView**.
-  - **Sat–Sun (6h):** Document a clean *"CRO Experiment + GTM dataLayer + GA4 Instrumentation"* snippet repo/gist so you can demo it in interviews.
+  - **Sat-Sun (6h):** Document a clean *"CRO Experiment + GTM dataLayer + GA4 Instrumentation"* snippet repo/gist so you can demo it in interviews.
 
 ---
 
-## Weeks 2–3: HubSpot Developer Upgrade (Private Apps, APIs, Serverless & CMS React)
-**Why:** Moves you out of commoditized Design Manager work into **HubSpot Solutions / Integrations / CMS React Developer** ($45–$70/hr bracket).
+## Weeks 2-3: HubSpot Developer Upgrade (Private Apps, APIs, Serverless & CMS React)
+**Why:** Moves you out of commoditized Design Manager work into **HubSpot Solutions / Integrations / CMS React Developer** ($45-$70/hr bracket).
 
 - **Free Material (Video & Text):**
   - **Free Official Certifications (`academy.hubspot.com`):**
@@ -38,14 +38,14 @@
     - *Create UI Extensions in your Project-Built Private App:* https://developers.hubspot.com/docs/platform/create-ui-extensions-private-app
   - **YouTube (`@HubSpotDevelopers`):** https://www.youtube.com/@HubSpotDevelopers — watch sessions on *HubSpot Serverless Functions*, *Building UI Extensions with React and Serverless Functions*, and *Powering Multiple UI Extensions Through a Single Private App*.
 - **Schedule:**
-  - **Week 2 (Mon–Fri, 10h):** Complete *HubSpot CMS for Developers* + *Integrating with HubSpot I: Foundations* on HubSpot Academy (free HubSpot developer test portal). Practice `hs` CLI project scaffolding and Private App OAuth/scopes.
-  - **Week 2 (Sat–Sun, 6h):** Build a Node.js + HubSpot REST API demo: webhook receiver or form submission syncing leads into HubSpot Contacts/Deals with deduplication and rate-limit retry handling.
-  - **Week 3 (Mon–Fri, 10h):** Read *CMS React Overview* + *Create UI Extensions* + *Serverless Functions* docs and watch `@HubSpotDevelopers` walkthroughs. Complete *Operations Hub* programmable automation lessons.
-  - **Week 3 (Sat–Sun, 6h):** **Deliverable:** Publish 1 public GitHub repo (`hubspot-cms-react-crm-bridge` or similar) with a **CMS React module + Serverless Function / Custom UI Extension card** and a clear README + 90-second Loom video.
+  - **Week 2 (Mon-Fri, 10h):** Complete *HubSpot CMS for Developers* + *Integrating with HubSpot I: Foundations* on HubSpot Academy (free HubSpot developer test portal). Practice `hs` CLI project scaffolding and Private App OAuth/scopes.
+  - **Week 2 (Sat-Sun, 6h):** Build a Node.js + HubSpot REST API demo: webhook receiver or form submission syncing leads into HubSpot Contacts/Deals with deduplication and rate-limit retry handling.
+  - **Week 3 (Mon-Fri, 10h):** Read *CMS React Overview* + *Create UI Extensions* + *Serverless Functions* docs and watch `@HubSpotDevelopers` walkthroughs. Complete *Operations Hub* programmable automation lessons.
+  - **Week 3 (Sat-Sun, 6h):** **Deliverable:** Publish 1 public GitHub repo (`hubspot-cms-react-crm-bridge` or similar) with a **CMS React module + Serverless Function / Custom UI Extension card** and a clear README + 90-second Loom video.
 
 ---
 
-## Weeks 4–5: Modern React + TypeScript Interview Fluency (Deepening Mistri Khata & RD-Mitra)
+## Weeks 4-5: Modern React + TypeScript Interview Fluency (Deepening Mistri Khata & RD-Mitra)
 **Why:** You already built pre-launch **Next.js 16 + React 19** (`Mistri Khata`) and **React 18 + Vite + TanStack Query + Drizzle** (`RD Mitra`). Two weeks of focused study turns AI-assisted implementation into **100% interview-ready mastery** where you can explain and live-code every pattern without AI.
 
 - **Free Material (Video & Text):**
@@ -53,10 +53,10 @@
   - **YouTube — freeCodeCamp:** *TypeScript in React - Full Tutorial* (Vite, typing `useState`, props, events, JSX)
   - **YouTube — AceDevHub / SuperSimpleDev:** *TypeScript Full Course (React + TS section)* & *React Tutorial Full Course (Beginner to Pro)* (inference, unions, generics, utility types, typed context, testing)
 - **Schedule:**
-  - **Week 4 (Mon–Fri, 10h):** Work through `react.dev/learn` + freeCodeCamp *TypeScript in React*. Rebuild 2 small UI components **from scratch without AI** (e.g., debounced search table + validated multi-step form with typed props/hooks).
-  - **Week 4 (Sat–Sun, 6h):** Code walkthrough of **RD-Mitra** (`client/`, `server/`, `shared/schema.ts`): trace every React Query hook, Zod schema, Express route, and Drizzle query until you can explain all data flows verbally on a whiteboard.
-  - **Week 5 (Mon–Fri, 10h):** Study TypeScript generics/utility types + Next.js App Router (`SSR` vs `CSR`, route handlers `/api/*`, JWT cookie auth, Zod validation) using `Mistri Khata` as your study reference.
-  - **Week 5 (Sat–Sun, 6h):** **Deliverable:** Deploy both **Mistri Khata** and **RD-Mitra** live (e.g., free-tier Vercel/Render/Railway/VPS demo instances with demo login credentials) and write crisp architectural case studies for `rahuld.me`.
+  - **Week 4 (Mon-Fri, 10h):** Work through `react.dev/learn` + freeCodeCamp *TypeScript in React*. Rebuild 2 small UI components **from scratch without AI** (e.g., debounced search table + validated multi-step form with typed props/hooks).
+  - **Week 4 (Sat-Sun, 6h):** Code walkthrough of **RD-Mitra** (`client/`, `server/`, `shared/schema.ts`): trace every React Query hook, Zod schema, Express route, and Drizzle query until you can explain all data flows verbally on a whiteboard.
+  - **Week 5 (Mon-Fri, 10h):** Study TypeScript generics/utility types + Next.js App Router (`SSR` vs `CSR`, route handlers `/api/*`, JWT cookie auth, Zod validation) using `Mistri Khata` as your study reference.
+  - **Week 5 (Sat-Sun, 6h):** **Deliverable:** Deploy both **Mistri Khata** and **RD-Mitra** live (e.g., free-tier Vercel/Render/Railway/VPS demo instances with demo login credentials) and write crisp architectural case studies for `rahuld.me`.
 
 ---
 
@@ -69,27 +69,27 @@
     - *Learn Performance:* https://web.dev/learn/performance
     - *Core Web Vitals (LCP, INP, CLS):* https://web.dev/explore/learn-core-web-vitals
 - **Schedule:**
-  - **Mon–Wed (6h):** Complete *Webflow 101* & *Webflow CMS* collections/dynamic pages videos; build 1 clean responsive SaaS landing page + CMS collection in Webflow's free workspace.
-  - **Thu–Fri (4h):** Study `web.dev/learn/performance` (critical rendering path, LCP image optimization, INP main-thread blocking, CLS stability—directly ties into flicker-free CRO script execution!).
-  - **Sat–Sun (6h):** **Deliverable:** Run Chrome DevTools Lighthouse + Performance audits on your deployed demos (`rahuld.me`, `Mistri Khata`, `RD-Mitra`) and fix any LCP/CLS/INP bottlenecks, documenting before/after improvements.
+  - **Mon-Wed (6h):** Complete *Webflow 101* & *Webflow CMS* collections/dynamic pages videos; build 1 clean responsive SaaS landing page + CMS collection in Webflow's free workspace.
+  - **Thu-Fri (4h):** Study `web.dev/learn/performance` (critical rendering path, LCP image optimization, INP main-thread blocking, CLS stability—directly ties into flicker-free CRO script execution!).
+  - **Sat-Sun (6h):** **Deliverable:** Run Chrome DevTools Lighthouse + Performance audits on your deployed demos (`rahuld.me`, `Mistri Khata`, `RD-Mitra`) and fix any LCP/CLS/INP bottlenecks, documenting before/after improvements.
 
 ---
 
-## Weeks 7–8: Portfolio Packaging, Mock Interviews & High-Ticket Outreach Sprint
-**Why:** Skills don't convert to ₹60–80 LPA without public proof and direct outreach to decision-makers.
+## Weeks 7-8: Portfolio Packaging, Mock Interviews & High-Ticket Outreach Sprint
+**Why:** Skills don't convert to ₹60-80 LPA without public proof and direct outreach to decision-makers.
 
 - **Week 7 — Packaging & Technical Prep:**
-  - **Mon–Tue (4h):** Finalize 2 tailored resumes (1: *Senior CRO & HubSpot CMS / Growth Web Engineer*; 2: *Senior Full-Stack & HubSpot Integration Consultant*).
-  - **Wed–Thu (4h):** Record three **60–90 second Loom videos**:
+  - **Mon-Tue (4h):** Finalize 2 tailored resumes (1: *Senior CRO & HubSpot CMS / Growth Web Engineer*; 2: *Senior Full-Stack & HubSpot Integration Consultant*).
+  - **Wed-Thu (4h):** Record three **60-90 second Loom videos**:
     1. *Flicker-free CRO & GTM/GA4 architecture walkthrough*
     2. *HubSpot CMS React + Private App API integration demo*
     3. *Mistri Khata / RD-Mitra full-stack architecture demo*
-  - **Fri–Sun (8h):** Practice live technical interview drills (2 JS/TS DOM & async coding problems + 2 React state/component challenges + system design walkthrough of HubSpot API sync & Mistri Khata multi-tenant RBAC).
+  - **Fri-Sun (8h):** Practice live technical interview drills (2 JS/TS DOM & async coding problems + 2 React state/component challenges + system design walkthrough of HubSpot API sync & Mistri Khata multi-tenant RBAC).
 - **Week 8 — Targeted Global Outreach (Daily Habit):**
-  - **Daily (Mon–Fri, 2h/day):**
+  - **Daily (Mon-Fri, 2h/day):**
     - Send **5 personalized outreach messages/day** (25/week) to Engineering/CRO/Delivery Leads at global CRO agencies, Elite/Diamond HubSpot partners, and remote-first B2B SaaS teams.
-    - Submit **3–5 high-value, custom proposals/week** on Upwork/direct boards (only $40+/hr retainers or $70k+ global roles).
-  - **Weekend (Sat–Sun, 4h):** Review outreach reply rates, refine pitch/portfolio based on feedback, and apply to newly posted Worldwide / India-eligible roles.
+    - Submit **3-5 high-value, custom proposals/week** on Upwork/direct boards (only $40+/hr retainers or $70k+ global roles).
+  - **Weekend (Sat-Sun, 4h):** Review outreach reply rates, refine pitch/portfolio based on feedback, and apply to newly posted Worldwide / India-eligible roles.
 
 ---
 

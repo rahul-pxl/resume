@@ -13,7 +13,7 @@ Use this skill whenever the user asks to find, verify, or update remote job open
 
 ## 1. Eligibility & Priority Filter Rules
 
-Filter and rank all discovered roles using Rahul's real eligibility (India citizen, no US/Canada work permit, targeting ₹60–80+ LPA / $70k–$95k+ USD/yr):
+Filter and rank all discovered roles using Rahul's real eligibility (India citizen, no US/Canada work permit, targeting ₹60-80+ LPA / $70k-$95k+ USD/yr):
 
 1. **Priority 1 — Worldwide / Work-from-Anywhere:** Fully remote roles open globally or via international Software Consultant / contractor agreements.
 2. **Priority 2 — Remote-First Companies:** Distributed companies hiring internationally (verify ATS country dropdowns before marking Worldwide).

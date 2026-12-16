@@ -59,7 +59,7 @@ const STAGES = {
     visual: `<svg class="arch-diagram-svg" viewBox="0 0 540 230" role="img" aria-label="Frontend and SPA architecture flow diagram">
       ${SVG_DEFS}
       <text x="12" y="18" fill="var(--text-dim)" font-family="var(--font-mono)" font-size="9.5" letter-spacing="1">DESIGN → MODULAR ARCHITECTURE → VERIFIED WEB PERFORMANCE</text>
-      ${svgBox(12, 34, 152, 70, "01 · INPUT", "Figma / XD Specs", "Responsive 320px–4K", "neutral")}
+      ${svgBox(12, 34, 152, 70, "01 · INPUT", "Figma / XD Specs", "Responsive 320px-4K", "neutral")}
       ${svgBox(12, 126, 152, 70, "02 · CORE STACK", "TypeScript / Angular", "ES6+ · SCSS · State", "neutral")}
       <line x1="164" y1="69" x2="196" y2="104" stroke="var(--text-dim)" stroke-width="1.4" marker-end="url(#arrow-muted)" />
       <line x1="164" y1="161" x2="196" y2="124" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-accent)" />
@@ -124,7 +124,7 @@ const STAGES = {
       ${svgBox(192, 126, 160, 68, "VARIANT B (50%)", "Scoped CRO Build", "VWO · Kameleoon · Varify", "mint")}
       <line x1="352" y1="68" x2="388" y2="96" stroke="var(--text-dim)" stroke-width="1.3" marker-end="url(#arrow-muted)" />
       <line x1="352" y1="160" x2="388" y2="132" stroke="var(--mint)" stroke-width="1.7" marker-end="url(#arrow-mint)" />
-      ${svgBox(392, 74, 136, 82, "OUTCOME", "30%–125% Lift", "Cross-Browser QA'd", "mint")}
+      ${svgBox(392, 74, 136, 82, "OUTCOME", "30%-125% Lift", "Cross-Browser QA'd", "mint")}
       <rect x="192" y="202" width="160" height="22" rx="6" fill="var(--surface-subtle)" stroke="var(--border)" />
       <text x="272" y="216" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">SPA Observer + Route Sync</text>
     </svg>`,
