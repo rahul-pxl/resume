@@ -1,5 +1,5 @@
-import { initWebGLHero } from "./webgl-hero.js?v=20261209";
-import { initMotion } from "./motion.js?v=20261214d";
+import { initWebGLHero } from "./webgl-hero.js?v=20261216c";
+import { initMotion } from "./motion.js?v=20261216b";
 
 document.documentElement.classList.remove("no-js");
 
@@ -29,7 +29,7 @@ function runPreloader() {
   function step(now) {
     const elapsed = now - start;
     progress = Math.min(100, Math.round((elapsed / duration) * 100));
-    if (bar) bar.style.width = `${progress}%`;
+    if (bar) bar.style.transform = `scaleX(${progress / 100})`;
     if (counter) counter.textContent = `${String(progress).padStart(3, "0")}%`;
 
     if (progress < 100) {

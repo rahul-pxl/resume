@@ -108,7 +108,7 @@ const STAGES = {
     file: "BLUEPRINT // ANTI-FLICKER CRO ENGINE",
     badge: "VWO · Kameleoon · Intellimize",
     title: "Flicker-Free A/B & Multivariate Testing Across Any Stack",
-    desc: "At Spiralyze, I engineered hundreds of production A/B and multivariate experiments across React/Next.js SPAs, Webflow, WordPress, Shopify, and HubSpot—using VWO, Kameleoon, Intellimize, and Varify.io to support 50%–200% client lifts.",
+    desc: "At Spiralyze, I engineered production A/B and multivariate experiments across client SPAs, HubSpot, Marketo, Instapage, WordPress, Shopify, and Webflow—using VWO, Kameleoon, Intellimize, and Varify.io to support Spiralyze's 30%+ lift benchmark (up to 125% in published case studies).",
     bullets: [
       "Deterministic DOM readiness via scoped <code>MutationObserver</code> across dynamic SPAs",
       "SPA route-change hooks (<code>pushState</code> / <code>popstate</code>) with idempotent guards",
@@ -124,7 +124,7 @@ const STAGES = {
       ${svgBox(192, 126, 160, 68, "VARIANT B (50%)", "Scoped CRO Build", "VWO · Kameleoon · Varify", "mint")}
       <line x1="352" y1="68" x2="388" y2="96" stroke="var(--text-dim)" stroke-width="1.3" marker-end="url(#arrow-muted)" />
       <line x1="352" y1="160" x2="388" y2="132" stroke="var(--mint)" stroke-width="1.7" marker-end="url(#arrow-mint)" />
-      ${svgBox(392, 74, 136, 82, "OUTCOME", "+50%–200% Lift", "GA4 / GTM Verified", "mint")}
+      ${svgBox(392, 74, 136, 82, "OUTCOME", "30%–125% Lift", "Cross-Browser QA'd", "mint")}
       <rect x="192" y="202" width="160" height="22" rx="6" fill="var(--surface-subtle)" stroke="var(--border)" />
       <text x="272" y="216" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="9">SPA Observer + Route Sync</text>
     </svg>`,
@@ -151,11 +151,11 @@ const STAGES = {
           { k: "Visual Paint", v: "Pre-Paint Anti-Flicker Lock" },
           { k: "SPA Routes", v: "History + Observer Sync" },
           { k: "Safety", v: "Idempotent Attribute Guard" },
-          { k: "Outcome", v: "50%–200% Client Lifts" },
+          { k: "Outcome", v: "30%+ Benchmark (Up to 125%)" },
         ],
         flicker: "Minimal Anti-Flicker",
         editor: "4+ CRO Platforms",
-        lift: "+50% to +200%",
+        lift: "+30% to +125%",
       },
     },
   },

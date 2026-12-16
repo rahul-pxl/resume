@@ -12,7 +12,7 @@ const CASE_STUDIES = {
     kicker: "SPIRALYZE · MULTI-PLATFORM EXPERIMENTATION",
     title: "Flicker-Free Multi-Platform CRO Engineering",
     summary:
-      "Engineered production A/B and multivariate experiments across VWO, Kameleoon, Intellimize, and Varify.io on React/Angular SPAs, WordPress, Shopify, and HubSpot sites—supporting client conversion lifts of 50%–200%.",
+      "Engineered production A/B and multivariate experiments across VWO, Kameleoon, Intellimize, and Varify.io on React/Angular SPAs, WordPress, Shopify, and HubSpot sites—supporting Spiralyze's 30%+ conversion lift benchmark (and 20%–125% individual case-study lifts).",
     challenge:
       "Modern B2B SaaS marketing sites run on dynamic SPAs, hydration frameworks, and strict CSPs where naive DOM scripts cause FOOC (flash of original content) or break event handlers.",
     execution: [
@@ -121,18 +121,18 @@ const CASE_STUDIES = {
     tags: ["HTML5", "SCSS", "JavaScript", "PHP", "Private Source"],
   },
   "ai-skills": {
-    kicker: "SPIRALYZE · AI-ASSISTED WORKFLOW",
+    kicker: "SPIRALYZE · AI-ASSISTED WORKFLOW & AUTO-QA",
     title: "AI-Assisted Engineering & Custom Workflows",
     summary:
-      "Created custom workflows and reusable AI agent skills across Antigravity, Cursor, Claude, and GitHub Copilot—codified from 5 years of production frontend & experiment architecture to accelerate delivery and protect Core Web Vitals.",
+      "Created custom AI agent skills across Antigravity, Cursor, Claude, and GitHub Copilot to automate the end-to-end experiment lifecycle—from fetching Asana tickets and Figma specs to live Chrome DevTools testing and standard QA verification.",
     challenge:
-      "High-velocity engineering teams repeatedly solve the same DOM polling, SPA route-watching, form-wrapping, and responsive layout patterns across dozens of client codebases.",
+      "Translating every Asana ticket and Figma design into CSS-isolated variant code, verifying live DOM behavior on client URLs, and running repetitive QA checklists across concurrent accounts slowed engineering turnaround.",
     execution: [
-      "Built reusable AI agent skills & rulesets in Antigravity, Cursor, Claude, and Copilot for SPA observers, flicker guards, accessible modals, and sticky CTAs.",
-      "Standardized naming conventions, CSS isolation prefixes, and cross-browser/device QA checklists across components.",
-      "Accelerated variant and UI scaffolding while maintaining hands-on code review, runtime performance, and clean production handoffs.",
+      "Built AI skills to fetch Asana tickets, read functional specs, pull and analyze Figma designs, and generate clean baseline experiment code directly from Figma.",
+      "Connected Chrome DevTools to launch live client URLs in Chrome, inject generated variant code on the live site, verify visual/DOM completeness, and automatically update missing pieces.",
+      "Automated our standard QA checklist against the live browser session to fix common issues automatically and output a structured issue report for any remaining edge cases.",
     ],
-    tags: ["Antigravity", "Cursor", "Claude", "GitHub Copilot", "AI Agent Skills", "Web Perf"],
+    tags: ["AI Agent Skills", "Asana Specs", "Figma Analysis", "Chrome DevTools", "Auto-QA", "Web Perf"],
   },
   "cms-martech": {
     kicker: "CMS & MARTECH PRODUCTION ROLLOUTS",
@@ -156,7 +156,7 @@ const CASE_STUDIES = {
     challenge:
       "Growing businesses needed reliable, custom-tailored web applications—spanning UI architecture, REST APIs, database modeling, and production hosting—without overcomplicated infrastructure.",
     execution: [
-      "Built full-stack web apps with PHP/Laravel, Angular/AngularJS, Node.js, and LoopBack.io.",
+      "Built full-stack web apps with PHP/Laravel, Angular, Node.js, and LoopBack.io.",
       "Integrated third-party REST APIs, JSON data services, and Shopify/WordPress e-commerce flows.",
       "Handled full lifecycle delivery from technical discovery and UI design to VPS deployment and maintenance.",
     ],

@@ -101,3 +101,37 @@
 - [ ] **react.dev/learn + freeCodeCamp TypeScript in React** (Free)
 - [ ] **Webflow University:** *Webflow 101* + *Webflow CMS* (Free)
 - [ ] **Google web.dev:** *Learn Performance* + Core Web Vitals (Free)
+- [ ] **HubSpot Academy (Extra):** *Marketing Hub Software* + *HubSpot Reporting* (Free)
+- [ ] **Make Academy / Zapier Learn (Extra):** Make Basics + HubSpot Webhook/CRM Automations (Free)
+
+---
+
+## Extra Learnings (Optional Expansion After Core Plan): HubSpot CRM Ops, Marketing Automation, Reporting & Zapier / Make
+
+**Why Extra:** Expands eligibility beyond HubSpot CMS/API Developer roles into **HubSpot Marketing Ops, RevOps, and Solutions Specialist** roles using 100% free official academies and free-tier sandboxes.
+
+### Module E1: Advanced HubSpot Workflows, Email Marketing, CRM Configuration & Data Management
+- **Covers:**
+  - Advanced workflows (branching `if/then`, delays, enrollment/re-enrollment triggers, suppression lists, goal criteria).
+  - Email marketing (automated nurture sequences, personalization tokens, A/B subject/body tests, subscription preferences).
+  - CRM configuration & data management: custom/calculated properties, deal & ticket pipelines/stage gates, lifecycle stages (`Subscriber → Lead → MQL → SQL → Customer`), active vs. static segmentation lists, and deduplication/CSV import hygiene.
+- **Free Material:**
+  - **HubSpot Academy (`academy.hubspot.com`):** *Marketing Hub Software*, *Sales Hub Software*, and *HubSpot Marketing Automation* (free official video lessons + sandbox exercises).
+  - **Practice Sandbox:** Use a free **HubSpot Developer Test Portal** to build a realistic Lead-to-Deal lifecycle workflow, custom Contact/Company/Deal properties, an active MQL segmentation list, and a 3-step automated nurture email sequence.
+
+### Module E2: HubSpot Reporting, Analytics & Dashboards
+- **Covers:**
+  - Single-object and cross-object custom report builder (Contacts ↔ Deals ↔ Campaigns).
+  - Funnel/pipeline conversion tracking, marketing email/landing-page performance metrics, and multi-widget executive dashboards.
+- **Free Material:**
+  - **HubSpot Academy (`academy.hubspot.com`):** *HubSpot Reporting* / *Data & Reporting in HubSpot* lessons + Knowledge Base reporting docs (`knowledge.hubspot.com`).
+  - **Practice Deliverable:** Build a 4-panel dashboard inside your HubSpot test portal (*Leads by Source*, *MQL → SQL Funnel*, *Deal Pipeline Velocity*, and *Landing Page Conversion Summary*).
+
+### Module E3: No-Code / Low-Code Integrations (Zapier, Make & n8n)
+- **Covers:**
+  - Multi-step automation scenarios connecting forms, webhooks, Google Sheets, Slack, or billing tools into HubSpot Contacts/Deals.
+  - Routers, filters, error handlers, deduplication lookups before create/update, and knowing when to use Zapier/Make vs. HubSpot native workflows or custom Private Apps.
+- **Free Material:**
+  - **Make Academy (`academy.make.com`):** Free *Make Foundation* & *Make Basics* tracks + free-tier Make account with HubSpot CRM & Webhooks modules.
+  - **Zapier Learn / Help Docs (`zapier.com/learn`):** Free Zapier fundamentals + free-tier multi-step test webhook workflow (note: Webhooks/some premium connectors may require trial or Make's free webhook module).
+  - **Practice Deliverable:** Build and document a working **Webhook → Filter/Format → Upsert HubSpot Contact & Deal → Slack/Email Alert** scenario in Make (plus screenshot/Loom walkthrough).

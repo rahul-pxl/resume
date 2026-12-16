@@ -13,7 +13,7 @@
 ### Verified Online Presence
 - **Portfolio:** https://rahuld.me/
 - **Online Resume:** https://rahuld.me/resume.html
-- **Resume PDFs:** https://rahuld.me/Rahul-Dahake-Resume.pdf | https://rahuld.me/Rahul-Dahake-Frontend-Developer-Resume.pdf
+- **Resume PDFs:** https://rahuld.me/Rahul-Dahake-Resume.pdf | https://rahuld.me/Rahul-Dahake-Frontend-Developer-Resume.pdf | https://rahuld.me/Rahul-Dahake-Full-Stack-Developer-Resume.pdf
 - **LinkedIn:** https://www.linkedin.com/in/rahuldahake/
 - **GitHub:** https://github.com/rahul-pxl
 - **Email:** rahul.dahake9@gmail.com

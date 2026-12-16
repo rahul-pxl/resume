@@ -205,11 +205,12 @@ export function initWebGLHero({ onTelemetry } = {}) {
   const uLight = gl.getUniformLocation(program, "u_light");
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     state.width = window.innerWidth;
     state.height = window.innerHeight;
+    const isNarrow = state.width < 768;
+    const dpr = isNarrow ? 0.85 : Math.min(window.devicePixelRatio || 1, 1.35);
     const longest = Math.max(state.width, state.height, 1);
-    const cssScale = Math.min(1, 1600 / longest);
+    const cssScale = isNarrow ? 0.78 : Math.min(1, 1440 / longest);
     canvas.width = Math.max(1, Math.floor(state.width * cssScale * dpr));
     canvas.height = Math.max(1, Math.floor(state.height * cssScale * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -222,8 +223,29 @@ export function initWebGLHero({ onTelemetry } = {}) {
   let lastFpsTime = startTime;
   let frameCount = 0;
   let skipIdleFrame = false;
+  let inView = true;
+  let rafId = 0;
+
+  if ("IntersectionObserver" in window) {
+    const heroSection = canvas.closest("section") || canvas;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        if (visible && !inView) {
+          inView = true;
+          if (!prefersReduced && !rafId) rafId = requestAnimationFrame(render);
+        } else {
+          inView = visible;
+        }
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(heroSection);
+  }
 
   function render(now) {
+    rafId = 0;
+    if (!inView) return;
     const idle = now - state.lastInput > 700;
     if (idle) {
       skipIdleFrame = !skipIdleFrame;
@@ -235,7 +257,7 @@ export function initWebGLHero({ onTelemetry } = {}) {
           frameCount = 0;
           lastFpsTime = now;
         }
-        requestAnimationFrame(render);
+        rafId = requestAnimationFrame(render);
         return;
       }
     } else {
@@ -266,12 +288,12 @@ export function initWebGLHero({ onTelemetry } = {}) {
       lastFpsTime = now;
     }
 
-    if (!prefersReduced) {
-      requestAnimationFrame(render);
+    if (!prefersReduced && inView) {
+      rafId = requestAnimationFrame(render);
     }
   }
 
-  requestAnimationFrame(render);
+  rafId = requestAnimationFrame(render);
 }
 
 function initFallback2D(canvas, state, prefersReduced, onTelemetry) {

@@ -15,7 +15,7 @@
 
   --text: #f4f4f6;
   --text-muted: #9aa3b2;
-  --text-dim: #667085;
+  --text-dim: #8c95a6;
 
   /* HubSpot Coral-Amber + Live Variant Mint */
   --accent: #ff5c35;
@@ -61,9 +61,9 @@
 
   --text: #0f172a;
   --text-muted: #475569;
-  --text-dim: #64748b;
+  --text-dim: #526075;
 
-  --accent: #e04824;
+  --accent: #c83814;
   --accent-soft: rgba(224, 72, 36, 0.10);
   --accent-glow: rgba(224, 72, 36, 0.28);
   --tag-accent-text: #c23a1a;
@@ -245,9 +245,12 @@ pre {
 
 .preloader__bar {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), var(--mint));
-  transition: width 0.08s linear;
+  transition: transform 0.08s linear;
+  will-change: transform;
 }
 
 .preloader__counter {
@@ -633,13 +636,19 @@ pre {
 
 .btn--primary {
   background: var(--accent);
-  color: #fff;
+  color: #050608;
   box-shadow: 0 10px 30px -10px var(--accent-glow);
 }
 
 .btn--primary:hover {
   background: #ff6e4b;
+  color: #050608;
   box-shadow: 0 16px 36px -8px var(--accent-glow);
+}
+
+:root[data-theme="light"] .btn--primary,
+:root[data-theme="light"] .btn--primary:hover {
+  color: #ffffff;
 }
 
 .btn--secondary {
@@ -1423,7 +1432,11 @@ body.is-ready .title-line:nth-child(4) .title-reveal {
 
 .mode-switch__btn.is-active {
   background: var(--accent);
-  color: #fff;
+  color: #050608;
+}
+
+:root[data-theme="light"] .mode-switch__btn.is-active {
+  color: #ffffff;
 }
 
 .preview-canvas {
@@ -1600,6 +1613,12 @@ body.is-ready .title-line:nth-child(4) .title-reveal {
   background: #06070a;
 }
 
+.project-card__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .project-card__media img {
   display: block;
   width: 100%;
@@ -1608,7 +1627,13 @@ body.is-ready .title-line:nth-child(4) .title-reveal {
   transition: transform 0.55s var(--ease-expo);
 }
 
-.project-card:hover .project-card__media img {
+.project-card:hover .project-card__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.project-card__media img {
   transform: scale(1.035);
 }
 
@@ -2109,6 +2134,26 @@ body.is-ready .title-line:nth-child(4) .title-reveal {
 
 .social-link:hover {
   color: var(--accent);
+}
+
+.resume-strip {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+}
+
+.resume-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.resume-strip__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.5rem;
 }
 
 .site-footer {

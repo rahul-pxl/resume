@@ -56,11 +56,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
+    onload="this.onload=null;this.rel='stylesheet'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
-  <link rel="stylesheet" href="css/styles.css?v=20261214c" />
+  <link rel="stylesheet" href="css/styles.min.css?v=20261216c" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -302,8 +310,8 @@
                 <span class="hud-metric__label">Spiralyze US Remote</span>
               </div>
               <div class="hud-metric">
-                <span class="hud-metric__val">50–200%</span>
-                <span class="hud-metric__label">Supported Conv. Lifts</span>
+                <span class="hud-metric__val">30%+</span>
+                <span class="hud-metric__label">Avg. Conv. Lift Benchmark</span>
               </div>
               <div class="hud-metric">
                 <span class="hud-metric__val">Minimal</span>
@@ -455,13 +463,21 @@
           <!-- Project 1: CrewLedger (Mistri Khata) -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="ai" data-kind="ai" data-case="crewledger">
             <div class="project-card__media">
-              <img
-                src="assets/projects/crewledger.jpg"
-                alt="CrewLedger (Mistri Khata) 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/crewledger-800.webp 800w, assets/projects/crewledger.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/crewledger.jpg"
+                  alt="CrewLedger (Mistri Khata) 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--ai" title="Engineered using AI-assisted workflows">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>MADE WITH AI</span>
@@ -493,13 +509,21 @@
           <!-- Project 2: LedgerPulse (RD Mitra) -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="ai" data-kind="ai" data-case="ledgerpulse">
             <div class="project-card__media">
-              <img
-                src="assets/projects/ledgerpulse.jpg"
-                alt="LedgerPulse (RD Mitra) 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/ledgerpulse-800.webp 800w, assets/projects/ledgerpulse.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/ledgerpulse.jpg"
+                  alt="LedgerPulse (RD Mitra) 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--ai" title="Engineered using AI-assisted workflows">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>MADE WITH AI</span>
@@ -531,13 +555,21 @@
           <!-- Project 3: GetPayslip -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="handmade" data-kind="apps" data-case="getpayslip">
             <div class="project-card__media">
-              <img
-                src="assets/projects/getpayslip.jpg"
-                alt="GetPayslip 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/getpayslip-800.webp 800w, assets/projects/getpayslip.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/getpayslip.jpg"
+                  alt="GetPayslip 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--hand" title="Hand-coded from scratch">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>HAND-MADE</span>
@@ -570,13 +602,21 @@
           <!-- Project 4: Dairy Management -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="handmade" data-kind="apps" data-case="dairy-management">
             <div class="project-card__media">
-              <img
-                src="assets/projects/dairy-management.jpg"
-                alt="Dairy Management 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/dairy-management-800.webp 800w, assets/projects/dairy-management.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/dairy-management.jpg"
+                  alt="Dairy Management 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--hand" title="Hand-coded from scratch">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>HAND-MADE</span>
@@ -608,13 +648,21 @@
           <!-- Project 5: IT Source Bharat -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="handmade" data-kind="web" data-case="it-source-bharat">
             <div class="project-card__media">
-              <img
-                src="assets/projects/it-source-bharat.jpg"
-                alt="IT Source Bharat 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/it-source-bharat-800.webp 800w, assets/projects/it-source-bharat.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/it-source-bharat.jpg"
+                  alt="IT Source Bharat 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--hand" title="Hand-coded from scratch">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>HAND-MADE</span>
@@ -655,13 +703,21 @@
           <!-- Project 6: Ponic House -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="handmade" data-kind="web" data-case="ponic-house">
             <div class="project-card__media">
-              <img
-                src="assets/projects/ponic-house.jpg"
-                alt="Ponic House 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/ponic-house-800.webp 800w, assets/projects/ponic-house.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/ponic-house.jpg"
+                  alt="Ponic House 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--hand" title="Hand-coded from scratch">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>HAND-MADE</span>
@@ -693,13 +749,21 @@
           <!-- Project 7: Saisha -->
           <article class="project-card spotlight-card tilt-card reveal-up" data-build="handmade" data-kind="web" data-case="saisha">
             <div class="project-card__media">
-              <img
-                src="assets/projects/saisha-website.jpg"
-                alt="Saisha 3D project cover"
-                loading="lazy"
-                width="1600"
-                height="900"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset="assets/projects/saisha-800.webp 800w, assets/projects/saisha.webp 1344w"
+                  sizes="(max-width: 680px) 92vw, (max-width: 1020px) 45vw, 398px"
+                />
+                <img
+                  src="assets/projects/saisha.jpg"
+                  alt="Saisha 3D project cover"
+                  loading="lazy"
+                  decoding="async"
+                  width="1344"
+                  height="756"
+                />
+              </picture>
               <span class="build-stamp build-stamp--hand" title="Hand-coded from scratch">
                 <span class="build-stamp__hole" aria-hidden="true"></span>
                 <span>HAND-MADE</span>
@@ -811,10 +875,10 @@
             <h3>Web Developer - BigBox Infosoft LLP</h3>
             <p>
               Contributed across the full software lifecycle from brainstorming and UI architecture to responsive
-              frontend and backend modules using PHP, Laravel, JavaScript, AngularJS, Bootstrap, and Angular Material.
+              frontend and backend modules using PHP, Laravel, JavaScript, Bootstrap, Angular Material, and UI Kit.
             </p>
             <div class="tech-pills">
-              <span>AngularJS</span><span>Laravel</span><span>Bootstrap</span><span>Angular Material</span><span>JavaScript</span>
+              <span>Laravel</span><span>JavaScript</span><span>Bootstrap</span><span>Angular Material</span><span>UI Kit</span>
             </div>
           </article>
 
@@ -858,7 +922,7 @@
           <article class="work-card spotlight-card tilt-card reveal-up" data-category="cro" data-case="cro-engine">
             <div class="work-card__top">
               <span class="mono-xs tag tag--mint">SPIRALYZE · EXPERIMENTATION</span>
-              <span class="mono-xs mono-dim">50%–200% LIFTS</span>
+              <span class="mono-xs mono-dim">30%+ AVG LIFTS</span>
             </div>
             <h3 class="work-card__title">Flicker-Free Multi-Platform CRO Engineering</h3>
             <p class="work-card__desc">
@@ -867,7 +931,7 @@
             </p>
             <div class="work-card__metrics">
               <span><strong>4+</strong> CRO Platforms</span>
-              <span><strong>50–200%</strong> Client Lifts</span>
+              <span><strong>30%–125%</strong> Case Study Lifts</span>
             </div>
             <div class="work-card__footer">
               <div class="tech-pills">
@@ -882,21 +946,21 @@
           <!-- Card 4: AI Skills -->
           <article class="work-card spotlight-card tilt-card reveal-up" data-category="cro" data-case="ai-skills">
             <div class="work-card__top">
-              <span class="mono-xs tag tag--mint">AI WORKFLOW · STANDARDIZATION</span>
-              <span class="mono-xs mono-dim">SYSTEMS ARCH.</span>
+              <span class="mono-xs tag tag--mint">AI SKILLS · DEV → QA</span>
+              <span class="mono-xs mono-dim">ASANA · FIGMA · QA</span>
             </div>
             <h3 class="work-card__title">AI-Assisted Engineering &amp; Custom Workflows</h3>
             <p class="work-card__desc">
-              Built custom workflows and reusable AI agent skills across Antigravity, Cursor, Claude, and Copilot-codifying
-              5 years of production patterns to speed up delivery while preserving Core Web Vitals.
+              Built custom AI agent skills that fetch Asana specs, analyze Figma designs into code, apply &amp; test
+              variants live in Chrome via DevTools, iterate on missing elements, and auto-QA against our checklist.
             </p>
             <div class="work-card__metrics">
-              <span><strong>4+</strong> AI Dev Tools</span>
-              <span><strong>Standard</strong> Core</span>
+              <span><strong>Asana → Figma</strong> Codegen</span>
+              <span><strong>DevTools</strong> Auto-QA Loop</span>
             </div>
             <div class="work-card__footer">
               <div class="tech-pills">
-                <span>Antigravity</span><span>Cursor</span><span>Claude</span><span>Copilot</span>
+                <span>AI Skills</span><span>Figma</span><span>Chrome DevTools</span><span>Asana</span>
               </div>
               <button type="button" class="card-action magnetic" data-open-case="ai-skills" data-cursor="INSPECT">
                 Inspect →
@@ -1041,7 +1105,7 @@
               <span class="stack-chip" data-tags="js,hubspot">SCSS / SASS</span>
               <span class="stack-chip" data-tags="js,cro">Single Page Applications</span>
               <span class="stack-chip" data-tags="js,cro">DOM Manipulation</span>
-              <span class="stack-chip" data-tags="js">Angular / AngularJS</span>
+              <span class="stack-chip" data-tags="js">Angular</span>
               <span class="stack-chip" data-tags="js,cro">jQuery</span>
               <span class="stack-chip" data-tags="js">Bootstrap &amp; Material</span>
               <span class="stack-chip" data-tags="js,cro,hubspot">Web Performance</span>
@@ -1174,6 +1238,24 @@
         </div>
       </div>
     </section>
+
+    <!-- Tailored Resumes Strip -->
+    <nav class="resume-strip" aria-label="Tailored resumes">
+      <div class="container resume-strip__inner">
+        <span class="mono-xs mono-dim">TAILORED RESUMES //</span>
+        <div class="resume-strip__links">
+          <a href="resume.html" target="_blank" rel="noopener" class="social-link magnetic" data-cursor="RESUME">
+            CRO &amp; HubSpot CMS Resume ↗
+          </a>
+          <a href="resume-frontend.html" target="_blank" rel="noopener" class="social-link magnetic" data-cursor="RESUME">
+            Frontend Developer Resume ↗
+          </a>
+          <a href="resume-fullstack.html" target="_blank" rel="noopener" class="social-link magnetic" data-cursor="RESUME">
+            Full-Stack Consultant Resume ↗
+          </a>
+        </div>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -1213,6 +1295,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=20261214d"></script>
+  <script type="module" src="js/main.js?v=20261216c"></script>
 </body>
 </html>

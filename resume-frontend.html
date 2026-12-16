@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Dahake - Senior Front End Developer (Resume)</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070a'/%3E%3Cpath d='M16 46V18h14c7.2 0 11.5 3.6 11.5 9.4 0 4.5-2.6 7.6-7 8.8L42 46h-7.2l-6.4-8.8H22V46h-6zm6-14h7.3c3.8 0 5.9-1.7 5.9-4.6s-2.1-4.4-5.9-4.4H22V32z' fill='%23f4f4f6'/%3E%3Ccircle cx='49' cy='43' r='4.5' fill='%23ff5c35'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --accent: #d94826;
+      --line: #e5e7eb;
+      --bg: #f3f4f6;
+      --paper: #ffffff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      font-size: 13.2px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      width: min(100% - 32px, 880px);
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toolbar a,
+    .toolbar button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-back {
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .btn-print {
+      color: #ffffff;
+      background: var(--accent);
+      border: 0;
+      box-shadow: 0 4px 12px rgba(217, 72, 38, 0.22);
+    }
+
+    .sheet {
+      width: min(100% - 32px, 880px);
+      margin: 14px auto 48px;
+      background: var(--paper);
+      padding: 40px 46px 42px;
+      border-radius: 10px;
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 12px 34px rgba(17, 24, 39, 0.06);
+    }
+
+    .resume-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px 24px;
+      align-items: end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .resume-header__name {
+      margin: 0;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .resume-header__role {
+      margin: 5px 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .resume-header__stack {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .resume-header__loc {
+      font-size: 11.4px;
+      color: var(--muted);
+    }
+
+    .resume-header__contact {
+      display: grid;
+      gap: 4px;
+      text-align: right;
+      font-size: 12.2px;
+      color: var(--muted);
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+
+    .resume-header__contact a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sep {
+      color: var(--line);
+      user-select: none;
+    }
+
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .highlight-cell {
+      padding: 9px 13px;
+      border-right: 1px solid var(--line);
+    }
+    .highlight-cell:last-child {
+      border-right: 0;
+    }
+
+    .highlight-cell__val {
+      display: block;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .highlight-cell__lbl {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    section {
+      margin-bottom: 18px;
+    }
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 9px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .summary-text {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.54;
+    }
+
+    .skills-grid {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 14px;
+      padding: 6.5px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+
+    .skill-row__cat {
+      font-weight: 700;
+      font-size: 12.2px;
+      color: var(--ink);
+    }
+
+    .skill-row__items {
+      font-size: 12.4px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .jobs-list {
+      display: grid;
+      gap: 13px;
+    }
+
+    .job {
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+    }
+    .job:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .job-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 14px;
+      align-items: baseline;
+      margin-bottom: 5px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .job-role {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .job-company {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .job-date {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .job-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 4px;
+    }
+
+    .job-bullets li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12.4px;
+      color: var(--ink);
+      line-height: 1.46;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .job-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56em;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .projects-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .project-item {
+      padding-left: 14px;
+      position: relative;
+      font-size: 12.3px;
+      line-height: 1.45;
+      color: var(--ink);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .project-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56em;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-meta {
+      font-size: 11.4px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .edu-block {
+      display: grid;
+      gap: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .edu-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+      align-items: baseline;
+      font-size: 12.4px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .edu-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56em;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .edu-degree {
+      color: var(--ink);
+    }
+
+    .edu-date {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 700px) {
+      .sheet {
+        padding: 26px 20px;
+      }
+      .resume-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .resume-header__contact {
+        text-align: left;
+      }
+      .contact-row {
+        justify-content: flex-start;
+      }
+      .highlights-strip,
+      .skill-row,
+      .job-head,
+      .edu-row {
+        grid-template-columns: 1fr;
+      }
+      .highlight-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .highlight-cell:last-child {
+        border-bottom: 0;
+      }
+      .job-date,
+      .edu-date {
+        text-align: left;
+      }
+    }
+
+    @page {
+      size: letter;
+      margin: 1.25cm 1cm;
+      @top-left { content: none; }
+      @top-center { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-center { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    @media print {
+      body {
+        background: var(--paper);
+        font-size: 11.6px;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        width: 100%;
+        margin: 0;
+        padding: 6px 0 0;
+        box-shadow: none;
+        border-radius: 0;
+        border-top: 3px solid var(--accent);
+      }
+      .page-break-before {
+        break-before: page;
+        page-break-before: always;
+      }
+      .resume-header {
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .resume-header__contact a {
+        border-bottom: 0;
+      }
+      .highlights-strip {
+        margin-bottom: 12px;
+      }
+      .highlight-cell {
+        padding: 7px 10px;
+      }
+      section {
+        margin-bottom: 13px;
+      }
+      h2 {
+        margin-bottom: 7px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .skill-row {
+        padding: 5px 0;
+      }
+      .jobs-list {
+        gap: 10px;
+      }
+      .job {
+        padding-bottom: 8px;
+      }
+      .job-bullets {
+        gap: 3px;
+      }
+      .job-bullets li,
+      .project-item {
+        font-size: 11.6px;
+        line-height: 1.4;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn-back">← Back to rahuld.me</a>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn-back" onclick="window.print()">Print</button>
+      <a href="Rahul-Dahake-Frontend-Developer-Resume.pdf" download="Rahul-Dahake-Frontend-Developer-Resume.pdf" class="btn-print">Download PDF</a>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <!-- HEADER -->
+    <header class="resume-header">
+      <div>
+        <h1 class="resume-header__name">RAHUL DAHAKE</h1>
+        <div class="resume-header__role">Senior Front End Developer · JS, TypeScript &amp; Web UI</div>
+        <div class="resume-header__loc">Greater Nagpur Area, India · Open to US / Global Remote</div>
+      </div>
+
+      <div class="resume-header__contact">
+        <div class="contact-row">
+          <a href="mailto:rahul.dahake9@gmail.com">rahul.dahake9@gmail.com</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://rahuld.me/">rahuld.me</a>
+        </div>
+        <div class="contact-row">
+          <a href="https://www.linkedin.com/in/rahuldahake/">LinkedIn</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="https://github.com/rahul-pxl">GitHub</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HIGHLIGHTS -->
+    <div class="highlights-strip" aria-label="Career highlights">
+      <div class="highlight-cell">
+        <span class="highlight-cell__val">10+ Years</span>
+        <span class="highlight-cell__lbl">Frontend &amp; Web Engineering</span>
+      </div>
+      <div class="highlight-cell">
+        <span class="highlight-cell__val">5 Years</span>
+        <span class="highlight-cell__lbl">US Remote Production Delivery</span>
+      </div>
+      <div class="highlight-cell">
+        <span class="highlight-cell__val">Core Stack</span>
+        <span class="highlight-cell__lbl">JS (ES6+) · TypeScript · HTML5 / CSS3</span>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <section>
+      <h2>Professional Summary</h2>
+      <p class="summary-text">
+        Senior Front End Developer with <strong>10+ years of experience</strong> architecting responsive web interfaces,
+        <strong>Single Page Applications (SPAs)</strong>, and modular UI systems. Deep expertise in
+        <strong>JavaScript (ES6+), TypeScript, HTML5, CSS3/SCSS, Angular</strong>, DOM engineering,
+        <strong>WCAG 2.1 AA accessibility</strong>, cross-browser/device debugging, and <strong>Core Web Vitals</strong>
+        optimization—backed by full-stack roots across Node.js, PHP/Laravel, and REST APIs as well as high-traffic CMS
+        &amp; client-side UI delivery.
+      </p>
+      <p class="summary-text" style="margin-top:5px;">
+        <strong>AI-Assisted Frontend Workflows:</strong> Built custom engineering workflows and reusable AI agent skills
+        across <strong>Antigravity, Cursor, Claude, and GitHub Copilot</strong> to accelerate UI component delivery,
+        refactoring, and cross-browser QA while enforcing clean DOM/CSS isolation and zero layout shift.
+      </p>
+    </section>
+
+    <!-- CORE SKILLS -->
+    <section>
+      <h2>Core Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <div class="skill-row__cat">Languages &amp; Frontend Core</div>
+          <div class="skill-row__items">
+            JavaScript (ES6+), TypeScript, HTML5, CSS3, SCSS / SASS, Semantic HTML, Responsive Web Design, DOM Manipulation,
+            MutationObservers, WCAG 2.1 AA Accessibility
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row__cat">Frameworks &amp; UI Systems</div>
+          <div class="skill-row__items">
+            Single Page Applications (SPAs), Angular, React 18/19 &amp; Next.js 16 (AI-accelerated product builds),
+            Tailwind CSS, Radix / shadcn/ui, jQuery, Bootstrap, Angular Material, UI Kit, Figma / XD to Production Code
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row__cat">Performance, Debugging &amp; AI</div>
+          <div class="skill-row__items">
+            Web Performance Optimization, Core Web Vitals (Zero-CLS, Minimal Layout Flicker), Cross-Browser &amp; Multi-Device
+            DevTools Debugging, Git, Technical SEO, AI Agent Workflows (Antigravity, Cursor, Claude, GitHub Copilot)
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-row__cat">CMS, Platforms &amp; APIs</div>
+          <div class="skill-row__items">
+            HubSpot CMS (Design Manager, HubL, HubDB, HubSpot CLI), Marketo, Instapage, WordPress, Shopify, Webflow,
+            Client-Side A/B UI Engineering (VWO, Kameleoon, Intellimize, Varify.io), REST APIs, JSON, Node.js, PHP / Laravel
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section>
+      <h2>Professional Experience</h2>
+      <div class="jobs-list">
+        <article class="job">
+          <div class="job-head">
+            <div class="job-role">
+              Senior Frontend Developer <span class="job-company">- Spiralyze (Remote · Georgia, US)</span>
+            </div>
+            <div class="job-date">Dec 2021 – Nov 2026</div>
+          </div>
+          <ul class="job-bullets">
+            <li>
+              <strong>Production UI &amp; DOM Engineering:</strong> Engineered pixel-accurate frontend interfaces,
+              interactive components, and live UI experiments across client web applications and SPAs with strict CSS
+              isolation and minimal layout flicker, supporting Spiralyze's 30%+ conversion lift benchmark (20%–125% case-study lifts).
+            </li>
+            <li>
+              <strong>Design-to-Code &amp; Modular Web Systems:</strong> Translated Figma designs into responsive, reusable
+              HTML5/CSS3/SCSS, TypeScript, and JavaScript components across production websites, CMS themes, custom modules,
+              and interactive landing pages (HubSpot CMS, Marketo, Instapage, WordPress, SPAs).
+            </li>
+            <li>
+              <strong>Cross-Browser &amp; Device Debugging:</strong> Investigated and resolved complex layout, rendering, and
+              async JavaScript race conditions across desktop and mobile browsers using Chrome DevTools and device emulation
+              to preserve Core Web Vitals and zero layout shift.
+            </li>
+            <li>
+              <strong>Frontend Standardization &amp; AI Tooling:</strong> Created custom AI agent skills to fetch Asana specs,
+              analyze Figma designs for code generation, test generated code on live client URLs in Chrome via DevTools,
+              iterate on missing elements, and run standard QA checklists to auto-fix issues and report edge cases.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job page-break-before">
+          <div class="job-head">
+            <div class="job-role">
+              Senior Web Developer <span class="job-company">- MRR Soft Inc. (Nagpur, India)</span>
+            </div>
+            <div class="job-date">May 2019 – Dec 2021</div>
+          </div>
+          <ul class="job-bullets">
+            <li>
+              Managed frontend and full-stack engineering delivery—partnering closely with UI, backend, and client teams to
+              architect feasible technical solutions and unblock complex implementation issues.
+            </li>
+            <li>
+              Led hands-on problem solving, code reviews, and cross-functional technical alignment from requirements
+              specification through production release.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div class="job-role">
+              Senior Web Developer <span class="job-company">- GDiz Software Pvt Ltd (Pune, India)</span>
+            </div>
+            <div class="job-date">Feb 2018 – Apr 2019</div>
+          </div>
+          <ul class="job-bullets">
+            <li>
+              Owned end-to-end web application engineering across frontend UI and Laravel backend services—handling
+              interface architecture, feature implementation, REST API / JSON integrations, deployment, and maintenance.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div class="job-role">
+              Web Developer <span class="job-company">- BigBox Infosoft LLP (Pune, India)</span>
+            </div>
+            <div class="job-date">Apr 2015 – Jan 2018</div>
+          </div>
+          <ul class="job-bullets">
+            <li>
+              Built responsive Single Page Applications (SPAs) and client web portals from initial concept to release using
+              JavaScript, HTML5/CSS3, Bootstrap, Angular Material, and UI Kit paired with PHP/Laravel and REST/JSON APIs.
+            </li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div class="job-role">
+              Full-Stack Web Developer <span class="job-company">- Independent / Freelancer (Nagpur, India)</span>
+            </div>
+            <div class="job-date">May 2012 – Dec 2020</div>
+          </div>
+          <ul class="job-bullets">
+            <li>
+              Designed, built, and deployed CRM, SaaS, music, and institutional web applications using Angular, JavaScript,
+              HTML5/CSS3, Node.js, LoopBack.io, PHP/Laravel, WordPress, and Shopify.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section>
+      <h2>Selected Frontend &amp; Product Builds</h2>
+      <div class="projects-list">
+        <div class="project-item">
+          <strong>CrewLedger (Mistri Khata)</strong> <span class="project-meta">(Made with AI · Pre-Launch · Private Source · Next.js 16, React 19, TypeScript, Tailwind CSS, PWA)</span> —
+          Offline-first contractor ledger &amp; attendance platform with strict TypeScript UI components, Service Worker sync, and multi-tenant RBAC.
+        </div>
+        <div class="project-item">
+          <strong>LedgerPulse (RD Mitra)</strong> <span class="project-meta">(Made with AI · Pre-Launch · Private Source · React 18, TypeScript, Vite, TanStack Query, Radix UI)</span> —
+          Mobile-first field collection UI for deposit agents featuring GPS-verified flows, shared Zod validation, and ledger reconciliation.
+        </div>
+        <div class="project-item">
+          <strong>IT Source Bharat, Ponic House &amp; Saisha</strong> <span class="project-meta">(Hand-Made · Web &amp; CMS)</span> —
+          Responsive corporate &amp; product web builds (<a href="https://www.itsourcebharat.com/" style="color:inherit;">itsourcebharat.com</a>, WordPress/MySQL catalog for <em>Ponic House</em>, and modular SCSS/JS/PHP build for <em>Saisha</em>).
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+      <h2>Education &amp; Verified Assessments</h2>
+      <div class="edu-block">
+        <div class="edu-school">Sinhgad Institute of Business Administration and Research</div>
+        <div class="edu-row">
+          <div class="edu-degree">
+            <strong>Master of Computer Applications (MCA)</strong> - Computer / IT Administration &amp; Management
+          </div>
+          <div class="edu-date">2012 – 2015</div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-degree">
+            <strong>Bachelor of Computer Applications (BCA)</strong> - Computer Science
+          </div>
+          <div class="edu-date">2008 – 2012</div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-degree">
+            <strong>LinkedIn Skill Assessments Passed:</strong> JavaScript, Front-End Development, HTML, CSS, JSON
+          </div>
+          <div class="edu-date">Verified</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
