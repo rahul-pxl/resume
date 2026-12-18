@@ -1,0 +1,34 @@
+# Rahul Dahake
+
+> Senior Frontend Developer, CRO Experimentation Engineer, HubSpot CMS Specialist, and Full-Stack Software Consultant based in Nagpur, India — available for US & Global Remote roles via independent Software Consultant contract or EOR.
+
+## Core Profile & Availability
+- **Experience:** 10+ years in Web & Frontend Engineering, including 5 years US Remote at Spiralyze (Dec 2021 – Nov 2026).
+- **Primary Focus:** TypeScript, ES6+ JavaScript, HTML5/CSS3/SCSS, flicker-free A/B & multivariate experimentation (`VWO`, `Kameleoon`, `Intellimize`, `Varify.io`), `HubSpot CMS` (`Design Manager`, `HubL`, `HubDB`, `HubSpot CLI`, custom modules & forms), `Marketo`, `Instapage`, `WordPress`, `Shopify`, and `Webflow`.
+- **AI-Assisted Engineering:** Built custom AI engineering skills automating Asana ticket ingestion, Figma analysis & code generation, live-site testing via Chrome DevTools, iterative gap fixes, and automated standard QA checklist execution across Claude, Cursor, Antigravity, and GitHub Copilot.
+- **Full-Stack & Database Roots:** PHP / Laravel, Node.js, LoopBack.io, Express.js, Next.js / React (AI-accelerated product builds), Angular, PostgreSQL, MySQL, MariaDB, MongoDB, Docker, and Vercel / Linux VPS hosting.
+- **Verified Outcomes:** Supported Spiralyze's 30%+ conversion lift benchmark (20%–125% published case-study lifts depending on client funnel and traffic) with minimal layout flicker and cross-browser stability.
+
+## Public Pages & Tailored Resumes
+- [Portfolio](https://rahuld.me/): Interactive portfolio, experience timeline, stack filter, and architectural case studies.
+- [CRO & HubSpot CMS Resume (HTML)](https://rahuld.me/resume.html) | [PDF](https://rahuld.me/Rahul-Dahake-Resume.pdf)
+- [Frontend Developer Resume (HTML)](https://rahuld.me/resume-frontend.html) | [PDF](https://rahuld.me/Rahul-Dahake-Frontend-Developer-Resume.pdf)
+- [Full-Stack Software Consultant Resume (HTML)](https://rahuld.me/resume-fullstack.html) | [PDF](https://rahuld.me/Rahul-Dahake-Full-Stack-Developer-Resume.pdf)
+
+## Selected Projects (All Proprietary / Private Source Unless Linked)
+- **CrewLedger (Mistri Khata)** *(Made with AI · Pre-Launch · Private Source)*: Operational, attendance, and financial ledger platform for carpentry contractors using Next.js 16, React 19, TypeScript, Tailwind CSS, JWT/bcryptjs RBAC, Prisma/PostgreSQL, offline-first PWA sync, Capacitor Android, SheetJS Excel, and jsPDF exports.
+- **LedgerPulse (RD Mitra)** *(Made with AI · Pre-Launch · Private Source)*: Mobile-first field collection & daily deposit tracker for agents using React 18, Vite, TypeScript, TanStack React Query, Express.js, Drizzle ORM, and PostgreSQL.
+- **GetPayslip** *(Hand-Made · Private Source)*: Laravel + MySQL Web and Android salary statement platform featuring automated bulk portal fetching and fallback Excel upload, operated 4 years in live production.
+- **Dairy Management** *(Hand-Made · Private Source)*: Laravel + MySQL Web and Android platform managing dairy financial ledgers and door-to-door delivery verification via a Delivery Boy Android scanner app.
+- **IT Source Bharat** *(Hand-Made · Live Website)*: Responsive corporate website at https://www.itsourcebharat.com/ covering CCTV, IP-PBX, enterprise cabling, and AMC services.
+- **Ponic House** *(Hand-Made · Private Source)*: WordPress & MySQL product catalog with custom brand design.
+- **Saisha** *(Hand-Made · Private Source)*: Modular HTML5/SCSS/JavaScript & PHP corporate website.
+
+## Education
+- Master of Computer Applications (MCA), Sinhgad Institute of Business Administration and Research (2012–2015)
+- Bachelor of Computer Applications (BCA), Sinhgad Institute of Business Administration and Research (2008–2012)
+
+## Contact
+- **Email:** rahul.dahake9@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/rahuldahake/
+- **GitHub:** https://github.com/rahul-pxl

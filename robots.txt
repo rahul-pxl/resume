@@ -1,0 +1,140 @@
+# Global Search & AI Crawler Directives for https://rahuld.me/
+# Main portfolio, tailored resumes, and llms.txt are open for indexing and AI retrieval.
+# Private study tracker and internal planning paths are explicitly excluded.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: Bingbot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: GPTBot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: CCBot
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: Bytespider
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+User-agent: *
+Allow: /
+Disallow: /study-plan.html
+Disallow: /css/study-plan.css
+Disallow: /js/study-plan.js
+Disallow: /career/
+Disallow: /.agents/
+Disallow: /interview.pdf
+
+Sitemap: https://rahuld.me/sitemap.xml

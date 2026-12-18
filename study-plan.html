@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — Rahul Dahake (Starts Dec 19, 2026)</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="GPTBot" content="noindex, nofollow" />
+  <meta name="OAI-SearchBot" content="noindex, nofollow" />
+  <meta name="ChatGPT-User" content="noindex, nofollow" />
+  <meta name="ClaudeBot" content="noindex, nofollow" />
+  <meta name="anthropic-ai" content="noindex, nofollow" />
+  <meta name="PerplexityBot" content="noindex, nofollow" />
+  <meta name="Google-Extended" content="noindex, nofollow" />
+  <meta name="CCBot" content="noindex, nofollow" />
+  <meta name="Applebot-Extended" content="noindex, nofollow" />
+  <meta name="Bytespider" content="noindex, nofollow" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070a'/%3E%3Cpath d='M16 46V18h14c7.2 0 11.5 3.6 11.5 9.4 0 4.5-2.6 7.6-7 8.8L42 46h-7.2l-6.4-8.8H22V46h-6zm6-14h7.3c3.8 0 5.9-1.7 5.9-4.6s-2.1-4.4-5.9-4.4H22V32z' fill='%23f4f4f6'/%3E%3Ccircle cx='49' cy='43' r='4.5' fill='%23ff5c35'/%3E%3C/svg%3E"
+  />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("rahuld-theme");
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+  <link rel="stylesheet" href="css/study-plan.css?v=20261218a" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__brand">
+        <a href="index.html" class="brand-mark" title="Back to Portfolio">RD.</a>
+        <div>
+          <h1 class="topbar__title">Parallel Study Planner</h1>
+          <div class="topbar__sub">STARTS DEC 19, 2026 · STORED IN BROWSER (localStorage)</div>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <a href="index.html" class="btn">← Portfolio</a>
+        <button type="button" class="btn" id="btn-theme" aria-label="Toggle light or dark theme">Theme</button>
+        <button type="button" class="btn" id="btn-export">Export JSON</button>
+        <button type="button" class="btn" id="btn-import">Import JSON</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
+        <button type="button" class="btn btn--danger" id="btn-reset">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-summary" aria-label="Study progress summary">
+      <div class="summary-card">
+        <div class="summary-top">
+          <div>
+            <span class="start-pill">DAY 1 · SAT DEC 19, 2026</span>
+            <h1>Side-by-Side Study Tracker</h1>
+            <p>
+              <strong>Track A (CRO, GTM, HubSpot Dev, Webflow &amp; CWV)</strong> runs in parallel with
+              <strong>Track B (Modern React, TypeScript, Next.js &amp; CrewLedger / LedgerPulse Mastery)</strong>,
+              followed by Extra HubSpot CRM Ops &amp; Zapier/Make modules. Every parent topic and sub-item ticks
+              <strong>independently and manually</strong>, saved automatically in your browser.
+            </p>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-box__val" id="metric-overall-pct">0%</span>
+            <span class="metric-box__lbl">Overall Completion</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-box__val" id="metric-parents">0 / 0</span>
+            <span class="metric-box__lbl">Parent Topics Ticked</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-box__val" id="metric-subs">0 / 0</span>
+            <span class="metric-box__lbl">Sub-Items Covered</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-box__val">Free Only</span>
+            <span class="metric-box__lbl">Verified YouTube + Official Docs</span>
+          </div>
+        </div>
+
+        <div class="overall-bar-wrap" aria-hidden="true">
+          <div class="overall-bar" id="overall-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter and search study topics">
+      <div class="filter-group" role="group" aria-label="Track filters">
+        <button type="button" class="pill-btn is-active" data-track-filter="all">All Tracks</button>
+        <button type="button" class="pill-btn" data-track-filter="track-a">Track A · CRO &amp; HubSpot</button>
+        <button type="button" class="pill-btn" data-track-filter="track-b">Track B · React &amp; Full-Stack</button>
+        <button type="button" class="pill-btn" data-track-filter="extra">Extra · CRM Ops &amp; Make</button>
+      </div>
+
+      <div class="search-wrap">
+        <div class="filter-group" role="group" aria-label="Status filters">
+          <button type="button" class="pill-btn is-active" data-status-filter="all">All</button>
+          <button type="button" class="pill-btn" data-status-filter="pending">Remaining</button>
+          <button type="button" class="pill-btn" data-status-filter="completed">Completed</button>
+        </div>
+        <input
+          type="search"
+          id="study-search"
+          class="search-input"
+          placeholder="Search topics or skills..."
+          aria-label="Search study topics"
+        />
+      </div>
+    </section>
+
+    <div class="weeks-list" id="weeks-container"></div>
+  </main>
+
+  <script type="module" src="js/study-plan.js?v=20261218a"></script>
+</body>
+</html>
