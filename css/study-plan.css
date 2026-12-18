@@ -571,14 +571,67 @@ button {
   cursor: pointer;
 }
 
+.subtopic-body {
+  display: grid;
+  gap: 0.32rem;
+  flex: 1;
+}
+
+.step-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.08rem 0.42rem;
+  border-radius: 5px;
+  background: var(--surface-pill);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.step-time {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-dim);
+}
+
 .subtopic-text {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text);
+}
+
+.step-guide {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.step-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  padding-left: 1.7rem;
 }
 
 .subtopic-item.is-completed .subtopic-text {
   text-decoration: line-through;
   color: var(--text-muted);
+}
+
+.badge--phase-gate {
+  background: color-mix(in srgb, var(--cyan) 14%, transparent);
+  color: var(--cyan);
+  border: 1px solid color-mix(in srgb, var(--cyan) 30%, transparent);
 }
 
 /* ==================== STUDY LINKS ==================== */
