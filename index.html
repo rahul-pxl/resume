@@ -68,7 +68,7 @@
     />
   </noscript>
 
-  <link rel="stylesheet" href="css/styles.min.css?v=20261216c" />
+  <link rel="stylesheet" href="css/styles.min.css?v=20261218b" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -241,14 +241,11 @@
           </div>
 
           <h1 class="hero__title">
-            <span class="title-line"><span class="title-reveal">ENGINEERING</span></span>
+            <span class="title-line"><span class="title-reveal">WEBSITES &amp; APPS</span></span>
+            <span class="title-line"><span class="title-reveal">BUILT TO LOAD FAST</span></span>
             <span class="title-line">
-              <span class="title-reveal">FAST, HIGH-CONVERTING</span>
+              <span class="title-reveal title-reveal--gradient">&amp; CONVERT MORE.</span>
             </span>
-            <span class="title-line">
-              <span class="title-reveal title-reveal--gradient">WEB &amp; PRODUCT</span>
-            </span>
-            <span class="title-line"><span class="title-reveal">SYSTEMS.</span></span>
           </h1>
 
           <p class="hero__lead reveal-fade">
@@ -294,38 +291,124 @@
           <div class="hud-card spotlight-card tilt-card">
             <div class="hud-card__header">
               <div class="hud-card__header-left">
-                <span class="hud-dot hud-dot--live"></span>
+                <span class="hud-dot hud-dot--live" aria-hidden="true"></span>
                 <span class="mono-xs">VERIFIED IMPACT // 10+ YRS</span>
               </div>
               <span class="mono-xs mono-dim">CONSULTANT · GLOBAL</span>
             </div>
 
+            <!-- Featured CRO Lift Motion Graphic -->
+            <div class="hud-lift-panel">
+              <div class="hud-lift-panel__copy">
+                <span class="hud-lift-panel__kicker mono-xs">CRO BENCHMARK IMPACT</span>
+                <div class="hud-lift-panel__row">
+                  <strong class="hud-lift-panel__val">30%+</strong>
+                  <span class="hud-lift-panel__badge">20%–125% Lifts</span>
+                </div>
+                <span class="hud-metric__label">Avg. Conv. Lift · Flicker-Safe Delivery</span>
+              </div>
+              <svg
+                class="hud-sparkline"
+                viewBox="0 0 156 64"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="hudCurveGrad" x1="0" y1="0" x2="156" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--accent)" />
+                    <stop offset="100%" stop-color="var(--mint)" />
+                  </linearGradient>
+                  <linearGradient id="hudAreaGrad" x1="78" y1="8" x2="78" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="var(--mint)" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="var(--mint)" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle grid baseline -->
+                <line x1="6" y1="50" x2="148" y2="50" stroke="var(--border)" stroke-dasharray="3 3" />
+                <line x1="6" y1="30" x2="148" y2="30" stroke="var(--border)" stroke-dasharray="2 4" opacity="0.6" />
+                <!-- Control baseline curve -->
+                <path
+                  d="M6 48 C 42 47, 84 44, 144 41"
+                  stroke="var(--text-dim)"
+                  stroke-width="1.5"
+                  stroke-dasharray="4 3"
+                  opacity="0.65"
+                />
+                <!-- Variant winner area + animated stroke -->
+                <path
+                  class="hud-sparkline__area"
+                  d="M6 48 C 36 45, 58 34, 88 26 C 112 20, 128 16, 144 12 L 144 58 L 6 58 Z"
+                  fill="url(#hudAreaGrad)"
+                />
+                <path
+                  class="hud-sparkline__line"
+                  d="M6 48 C 36 45, 58 34, 88 26 C 112 20, 128 16, 144 12"
+                  stroke="url(#hudCurveGrad)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle class="hud-sparkline__pulse" cx="144" cy="12" r="7" fill="var(--mint)" opacity="0.25" />
+                <circle cx="144" cy="12" r="3.5" fill="var(--mint)" />
+              </svg>
+            </div>
+
+            <!-- 2-Column Visual Metric Cards -->
             <div class="hud-metrics">
-              <div class="hud-metric">
-                <span class="hud-metric__val">10+ YRS</span>
-                <span class="hud-metric__label">Web Engineering</span>
+              <div class="hud-metric hud-metric--visual">
+                <svg class="hud-ring" viewBox="0 0 40 40" aria-hidden="true">
+                  <circle cx="20" cy="20" r="15" fill="none" stroke="var(--border)" stroke-width="3.5" />
+                  <circle
+                    class="hud-ring__arc"
+                    cx="20"
+                    cy="20"
+                    r="15"
+                    fill="none"
+                    stroke="var(--accent)"
+                    stroke-width="3.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="94.25"
+                    stroke-dashoffset="16"
+                    transform="rotate(-90 20 20)"
+                  />
+                </svg>
+                <div>
+                  <span class="hud-metric__val">10+ YRS</span>
+                  <span class="hud-metric__label">Web Engineering</span>
+                </div>
               </div>
-              <div class="hud-metric">
-                <span class="hud-metric__val">5 YRS</span>
-                <span class="hud-metric__label">Spiralyze US Remote</span>
-              </div>
-              <div class="hud-metric">
-                <span class="hud-metric__val">30%+</span>
-                <span class="hud-metric__label">Avg. Conv. Lift Benchmark</span>
-              </div>
-              <div class="hud-metric">
-                <span class="hud-metric__val">Minimal</span>
-                <span class="hud-metric__label">Layout Flicker (Site-Tuned)</span>
+
+              <div class="hud-metric hud-metric--visual">
+                <svg class="hud-bars" viewBox="0 0 38 34" aria-hidden="true">
+                  <rect x="2" y="18" width="7" height="14" rx="2" fill="var(--surface-pill)" stroke="var(--border-strong)" />
+                  <rect x="13" y="12" width="7" height="20" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" />
+                  <rect class="hud-bars__peak" x="24" y="4" width="7" height="28" rx="2" fill="var(--mint)" />
+                </svg>
+                <div>
+                  <span class="hud-metric__val">5 YRS</span>
+                  <span class="hud-metric__label">Spiralyze US Remote</span>
+                </div>
               </div>
             </div>
 
+            <!-- Layout Stability Micro-Meter -->
+            <div class="hud-stability">
+              <div class="hud-stability__top">
+                <span class="mono-xs">DOM &amp; CSS ISOLATION</span>
+                <span class="hud-stability__tag">Minimal Flicker · Site-Tuned</span>
+              </div>
+              <div class="hud-stability__track" aria-hidden="true">
+                <span class="hud-stability__fill"></span>
+              </div>
+            </div>
+
+            <!-- Animated Core Delivery Pipeline -->
             <div class="hud-pipeline">
               <div class="hud-pipeline__title mono-xs">CORE DELIVERY STRENGTHS</div>
               <div class="hud-pipeline__steps">
                 <span class="pipe-chip">Frontend &amp; SPAs</span>
-                <span class="pipe-arrow">→</span>
+                <span class="pipe-beam" aria-hidden="true"><i></i></span>
                 <span class="pipe-chip pipe-chip--accent">A/B &amp; CRO</span>
-                <span class="pipe-arrow">→</span>
+                <span class="pipe-beam pipe-beam--mint" aria-hidden="true"><i></i></span>
                 <span class="pipe-chip pipe-chip--mint">HubSpot / Prod</span>
               </div>
             </div>
@@ -337,11 +420,6 @@
           </div>
         </aside>
       </div>
-
-      <a href="#marquee" class="scroll-cue magnetic" data-cursor="SCROLL" aria-label="Scroll down">
-        <span class="scroll-cue__line"></span>
-        <span class="mono-xs">SCROLL TO EXPLORE</span>
-      </a>
     </section>
 
     <!-- ==================== KINETIC MARQUEE ==================== -->
@@ -840,10 +918,10 @@
               <span class="mono-xs">MAY 2019 - DEC 2021</span>
               <span class="mono-xs mono-dim">NAGPUR, INDIA</span>
             </div>
-            <h3>Senior Web Developer - MRR Soft Inc.</h3>
+            <h3>Front End Developer - MRR Soft Inc.</h3>
             <p>
-              Led engineering team delivery and collaborated across frontend, backend, and client teams to architect
-              feasible technical solutions, unblock complex implementation bottlenecks, and ship reliable releases.
+              Built frontend interfaces and worked closely with both the frontend and backend teams to implement client
+              features accurately, align UI/API integrations, and ship reliable releases.
             </p>
             <div class="tech-pills">
               <span>JavaScript</span><span>Front-End Dev</span><span>Stakeholder Mgmt</span><span>Agile</span><span>REST APIs</span>
@@ -1295,6 +1373,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=20261216c"></script>
+  <script type="module" src="js/main.js?v=20261218b"></script>
 </body>
 </html>

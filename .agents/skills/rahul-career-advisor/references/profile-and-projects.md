@@ -19,7 +19,7 @@
   - *HubSpot Scope:* Mostly **Design Manager**—templates, custom modules, forms, pages, **HubL, HubDB, HubSpot CLI** to roll out winning variants into live portals. Marketing automation/workflows were handled by clients.
   - *Other MarTech:* Occasional **Marketo** and **Instapage** page development; a couple of pages in **Webflow** and **WordPress**.
   - *AI Workflow Automation:* Built custom AI skills that fetch **Asana** tickets/specs, pull & analyze **Figma** designs to generate experiment code, connect **Chrome DevTools** to open Chrome and test generated code directly on the live site, iteratively fix missing pieces, and run standard **QA checklists** to auto-fix issues and list remaining items.
-- **Senior Web Developer — MRR Soft Inc. (Nagpur, India, May 2019 - Dec 2021):** Engineering delivery & frontend/backend problem solving.
+- **Front End Developer — MRR Soft Inc. (Nagpur, India, May 2019 - Dec 2021):** Frontend development; worked closely with both frontend and backend teams to implement features accurately, align UI/API integration, and ship releases (not a full-stack role).
 - **Senior Web Developer — GDiz Software Pvt Ltd (Pune, India, Feb 2018 - Apr 2019):** Full-stack Laravel, REST APIs, JSON, deployment.
 - **Web Developer — BigBox Infosoft LLP (Pune, India, Apr 2015 - Jan 2018):** PHP, Laravel, JS, Bootstrap, Angular Material, UI Kit, REST APIs (do not include AngularJS).
 - **Independent Freelancer (2012-2020 & periodic projects):**
